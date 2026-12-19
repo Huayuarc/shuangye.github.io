@@ -42,11 +42,13 @@ static double PGNumberTemperature(CFTypeRef object) {
 }
 
 double PGCurrentDeviceTemperature(void) {
+    // Theos 的 IOKit 头只声明 kIOMasterPortDefault；在 iOS 上它与主端口同义（传 NULL 即默认主端口），
+    // 用它是为了让 macOS runner 上的 vendored SDK 头也能编译。
     const char *services[] = {"AppleSmartBattery", "AppleARMPMUCharger", "ApplePMGR"};
     const CFStringRef keys[] = {CFSTR("Temperature"), CFSTR("BatteryTemperature"),
                                 CFSTR("temperature"), CFSTR("DieTemp"), CFSTR("SkinTemperature")};
     for (NSUInteger i = 0; i < sizeof(services) / sizeof(services[0]); i++) {
-        io_service_t service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching(services[i]));
+        io_service_t service = IOServiceGetMatchingService(kIOMasterPortDefault, IOServiceMatching(services[i]));
         if (!service) continue;
         for (NSUInteger j = 0; j < sizeof(keys) / sizeof(keys[0]); j++) {
             CFTypeRef object = IORegistryEntryCreateCFProperty(service, keys[j], kCFAllocatorDefault, 0);
