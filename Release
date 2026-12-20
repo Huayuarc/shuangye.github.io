@@ -1,0 +1,16 @@
+Origin: 霜叶
+Label: 霜叶
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm64 iphoneos-arm64e
+Components: main
+Description: 霜叶插件源（SneakyCam / CPUthermal / PerfectGrabber）
+Date: Sun, 20 Dec 2026 03:00:41 UTC
+MD5Sum:
+ d794bf7846ba1f181d5538e8d025b5dc             2203 Packages
+SHA1:
+ c75f990c70f97c8f361084b3b0f11d9ee4d2d2a7             2203 Packages
+SHA256:
+ f510293474aeb29266108f7bde030014a03e8ace9d07e9494808676ba8e56c3f             2203 Packages
+ ddba169d063e9714e256483e29a686dce922629af4d832cc3b417d208ef35bdf              940 Packages.xz
