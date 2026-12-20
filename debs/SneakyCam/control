@@ -1,0 +1,15 @@
+Package: com.huayuarc.sneakycam
+Name: SneakyCam 隐私相机
+Description: SneakyCam 隐私相机（融合 ysxj 补丁版）
+ * iOS 15.0–17.3.1 全档适配（Dopamine/TrollStore rootless、RootHide、palera1n 均可用）
+ * 修复震动：CoreHaptics + UIImpactFeedback + 系统音三通道，锁屏/息屏/录像中都有效
+ * 修复息屏无法拍照/录像：后台相机授权补丁 + 音频会话常驻 + 息屏会话恢复
+ * 音量键双击拍照/录像，长按可设（默认长按音量+切前后摄）
+ * 录像中可切前后摄，多段录像自动合并，默认保存到系统相册
+Maintainer: Huayuarc
+Author: Huayuarc,Spark
+Section: Tweaks
+Depends: firmware (>= 15.0), firmware (<= 17.3.1), mobilesubstrate, preferenceloader
+Architecture: iphoneos-arm
+Version: 2.2.0
+icon: https://huayuarc.github.io/icon/SneakyCam.png
