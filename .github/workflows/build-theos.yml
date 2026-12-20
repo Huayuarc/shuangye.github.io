@@ -4,7 +4,24 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "debs/**"
+      # 只对源码变化触发编译；提交 .deb 产物不再触发（否则发布一次白等 3 分钟）
+      - "debs/**/*.m"
+      - "debs/**/*.mm"
+      - "debs/**/*.h"
+      - "debs/**/*.hpp"
+      - "debs/**/*.xm"
+      - "debs/**/*.x"
+      - "debs/**/*.c"
+      - "debs/**/*.cpp"
+      - "debs/**/*.swift"
+      - "debs/**/Makefile"
+      - "debs/**/makefile"
+      - "debs/**/control"
+      - "debs/**/layout/**"
+      - "debs/**/Resources/**"
+      - "debs/**/*.plist"
+      - "debs/**/*.png"
+      - "debs/**/*.strings"
       - ".github/workflows/build-theos.yml"
   workflow_dispatch:
 
@@ -76,10 +93,17 @@ jobs:
           RC=0
 
           shopt -s nullglob
+          # 只编译本次改动涉及的工程；无 diff 信息（首次/dispatch）则全编
+          CHANGED="$(git -C "${{ github.workspace }}" diff --name-only HEAD~1 HEAD -- debs 2>/dev/null | cut -d/ -f2 | sort -u | tr '\n' ' ' || true)"
+          echo "=== 变更工程: ${CHANGED:-<全部>} ==="
           for proj in */; do
             proj="${proj%/}"
             mf="${proj}/Makefile"
             [ -f "$mf" ] || continue
+            if [ -n "${CHANGED:-}" ] && ! echo "$CHANGED" | grep -qw "$proj"; then
+              echo "=== 跳过未变更工程 [$proj] ==="
+              continue
+            fi
             grep -qE "(TWEAK_NAME|TOOL_NAME|APPLICATION_NAME)" "$mf" 2>/dev/null || continue
 
             echo ""
@@ -198,11 +222,17 @@ jobs:
 
           shopt -s nullglob
           ANY=0
+          CHANGED="$(git -C "${{ github.workspace }}" diff --name-only HEAD~1 HEAD -- debs 2>/dev/null | cut -d/ -f2 | sort -u | tr '\n' ' ' || true)"
+          echo "=== 变更工程: ${CHANGED:-<全部>} ==="
           for proj in */; do
             proj="${proj%/}"
             mf="${proj}/Makefile"
             [ -f "$mf" ] || continue
             grep -qE "(TWEAK_NAME|TOOL_NAME|APPLICATION_NAME)" "$mf" 2>/dev/null || continue
+            if [ -n "${CHANGED:-}" ] && ! echo "$CHANGED" | grep -qw "$proj"; then
+              echo "=== 跳过未变更工程 [$proj] ==="
+              continue
+            fi
             ANY=1
 
             echo ""
@@ -291,7 +321,22 @@ jobs:
             find "${{ github.workspace }}/debs-roothide" -name "*.deb" -exec cp {} "${{ github.workspace }}/packages/" \; 2>/dev/null || echo "无 roothide debs"
           fi
 
-          echo "=== 汇总 ==="
+          # 同步一份到 debs/ —— GitHub Pages 从 _site/debs 现场生成索引，落到这里才算真正上源
+          mkdir -p "${{ github.workspace }}/debs"
+          cp "${{ github.workspace }}"/debs-rootless/*.deb "${{ github.workspace }}/debs/" 2>/dev/null || true
+          if [ -d "${{ github.workspace }}/debs-roothide" ]; then
+            find "${{ github.workspace }}/debs-roothide" -name "*.deb" -exec cp {} "${{ github.workspace }}/debs/" \; 2>/dev/null || true
+          fi
+
+          # 每个包只保留最新 2 个版本，避免索引无限膨胀
+          cd "${{ github.workspace }}/debs"
+          for name in $(ls *.deb 2>/dev/null | sed 's/_[^_]*_[^_]*\.deb$//; s/_[0-9].*$//' | sort -u); do
+            ls -1t ${name}_*.deb 2>/dev/null | tail -n +3 | xargs -r rm -f
+          done
+          cd "${{ github.workspace }}"
+          echo "=== debs/ 汇总 ==="
+          ls -la "${{ github.workspace }}/debs/"
+          echo "=== packages/ 汇总 ==="
           ls -la "${{ github.workspace }}/packages/" || echo "packages 为空"
 
       - name: Commit and push debs
@@ -309,13 +354,16 @@ jobs:
           git ls-files 'packages/*.deb' | xargs -r git rm --cached
           # 强制添加新 deb
           git add -f packages/*.deb
+          git add -f debs/*.deb 2>/dev/null || true
+          git rm -q --cached $(git ls-files 'debs/*.deb') 2>/dev/null || true
+          git add -f debs/*.deb 2>/dev/null || true
           git add -f symbols/*.txt 2>/dev/null || true
           if git diff --quiet --cached; then
             echo "无变更，跳过提交"
           else
             deb_list=$(ls packages/*.deb 2>/dev/null | xargs -I{} basename {} | tr '\n' ' ')
             echo "提交 debs: $deb_list"
-            git commit -m "chore: 自动构建 deb 包 [ci skip]"
+            git commit -m "chore: 自动构建 deb 包 → debs/ 发布源"
             git push
           fi
 

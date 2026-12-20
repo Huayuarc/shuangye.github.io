@@ -33,22 +33,26 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
-      - name: Overlay APT repository (Packages, debs, depictions, symbols)
+      - name: Overlay APT repository (debs + 现场生成索引)
         run: |
           set -e
           SITE="${{ github.workspace }}/_site"
           mkdir -p "$SITE/debs"
-          # APT 索引与包文件原样覆盖 Jekyll 产物，保证源可用
-          cp -f Packages Packages.xz Release "$SITE/" 2>/dev/null || true
+          # 1) 包文件原样覆盖 Jekyll 产物
           cp -f debs/*.deb "$SITE/debs/" 2>/dev/null || true
           [ -d depictions ] && cp -R depictions "$SITE/depictions" || true
           [ -d symbols ] && cp -R symbols "$SITE/symbols" || true
           cp -f CydiaIcon.png "$SITE/" 2>/dev/null || true
           touch "$SITE/.nojekyll"
-          echo "=== _site 根 ==="
-          ls -la "$SITE" | head -20
+
+          # 2) 索引从真实存在的 deb 现场生成 —— 永远不可能出现“索引里有、文件没有”的过期状态
+          command -v apt-ftparchive >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq apt-utils; }
+          cd "$SITE"
+          apt-ftparchive packages debs > Packages
+          xz -9e -c Packages > Packages.xz
           echo "=== Packages 条目 ==="
-          grep -c '^Package:' "$SITE/Packages" || true
+          grep -c '^Package:' Packages
+          grep -E '^(Package|Version|Filename):' Packages | head -40
 
       - name: Verify APT overlay
         run: |
