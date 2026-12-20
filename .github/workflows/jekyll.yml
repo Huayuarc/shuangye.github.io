@@ -33,6 +33,23 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Overlay APT repository (Packages, debs, depictions, symbols)
+        run: |
+          set -e
+          SITE="${{ github.workspace }}/_site"
+          mkdir -p "$SITE/debs"
+          # APT 索引与包文件原样覆盖 Jekyll 产物，保证源可用
+          cp -f Packages Packages.xz "$SITE/" 2>/dev/null || true
+          cp -f debs/*.deb "$SITE/debs/" 2>/dev/null || true
+          [ -d depictions ] && cp -R depictions "$SITE/depictions" || true
+          [ -d symbols ] && cp -R symbols "$SITE/symbols" || true
+          cp -f CydiaIcon.png "$SITE/" 2>/dev/null || true
+          touch "$SITE/.nojekyll"
+          echo "=== _site 根 ==="
+          ls -la "$SITE" | head -20
+          echo "=== Packages 条目 ==="
+          grep -c '^Package:' "$SITE/Packages" || true
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
