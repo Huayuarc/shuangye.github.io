@@ -23,7 +23,7 @@ SneakySupport_FRAMEWORKS = Foundation AVFoundation AVFAudio
 SneakySupport_LIBRARIES = substrate
 
 BUNDLE_NAME = SneakyCam SneakyCamCC
-SneakyCam_FILES = Preferences/SCRootListController.m SCPaths.m SCPrefSupport.m
+SneakyCam_FILES = Preferences/SCRootListController.m
 SneakyCam_CFLAGS = -fobjc-arc
 SneakyCam_FRAMEWORKS = UIKit Foundation AVFoundation AudioToolbox
 SneakyCam_PRIVATE_FRAMEWORKS = Preferences
