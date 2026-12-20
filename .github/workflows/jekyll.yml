@@ -50,6 +50,21 @@ jobs:
           echo "=== Packages 条目 ==="
           grep -c '^Package:' "$SITE/Packages" || true
 
+      - name: Verify APT overlay
+        run: |
+          set -e
+          SITE="${{ github.workspace }}/_site"
+          echo "=== Packages 条目 ==="
+          grep -c '^Package:' "$SITE/Packages"
+          echo "=== debs 目录 ==="
+          ls -la "$SITE/debs" | head -20
+          # 索引里出现的每个 deb 必须真的在 _site 下，否则部署阻断
+          missing=0
+          while read -r fn; do
+            [ -f "$SITE/$fn" ] || { echo "::error::索引引用了不存在的文件: $fn"; missing=1; }
+          done < <(grep '^Filename:' "$SITE/Packages" | awk '{print $2}')
+          [ "$missing" -eq 0 ] || exit 1
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
