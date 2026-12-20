@@ -17,7 +17,7 @@ SneakyCamCore_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
 SneakyCamCore_FRAMEWORKS = Foundation UIKit AVFoundation AVFAudio Photos AudioToolbox CoreMedia CoreHaptics QuartzCore
 
 TWEAK_NAME += SneakySupport
-SneakySupport_FILES = Support.xm
+SneakySupport_FILES = Support.xm SCPaths.m
 SneakySupport_CFLAGS = -fobjc-arc
 SneakySupport_FRAMEWORKS = Foundation AVFoundation AVFAudio
 SneakySupport_LIBRARIES = substrate
