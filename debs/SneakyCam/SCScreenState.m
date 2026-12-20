@@ -15,11 +15,11 @@ static void (*SCOrigBacklightSetOn)(id, SEL, BOOL) = NULL;
 static BOOL (*SCOrigBacklightIsOn)(id, SEL) = NULL;
 static void (*SCOrigLockSetLocked)(id, SEL, BOOL) = NULL;
 
-static void SCScreenOnHook(id self, SEL cmd) {
+__attribute__((unused)) static void SCScreenOnHook(id self, SEL cmd) {
     if (SCOrigScreenOn) SCOrigScreenOn(self, cmd);
     SCScreenOnCache = YES;
 }
-static void SCScreenOffHook(id self, SEL cmd) {
+__attribute__((unused)) static void SCScreenOffHook(id self, SEL cmd) {
     if (SCOrigScreenOn) SCOrigScreenOn(self, cmd);
     SCScreenOnCache = NO;
 }

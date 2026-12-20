@@ -9,6 +9,7 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import <objc/message.h>
 #import <unistd.h>
+#include <sys/stat.h>
 
 static NSString * const SCPhotoKey=@"PhotoEnabled";
 static NSString * const SCVideoKey=@"VideoEnabled";

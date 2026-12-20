@@ -77,7 +77,6 @@ static void SCKeyDown(BOOL up) {
         double now = SCNow();
         if (SCNow() - SCLongLastFire[up?0:1] < 0.9) return; // 长按刚触发，吞掉释放
         SCPress(up, now);
-        NSString *key = up?@"VolumeUpAction":@"VolumeDownAction";
         NSString *longKey = up?@"VolumeUpLongAction":@"VolumeDownLongAction";
         NSString *act = SCPrefString(longKey, @"");
         BOOL hasLong = act.length>0 && ![act isEqualToString:@"off"];
@@ -115,7 +114,6 @@ static void (*OrigIncreasePressed)(id,SEL)=NULL,(*OrigDecreasePressed)(id,SEL)=N
 static void (*OrigIncreaseModifiers)(id,SEL,id)=NULL,(*OrigDecreaseModifiers)(id,SEL,id)=NULL;
 static void (*OrigIncreaseReleased)(id,SEL,id)=NULL,(*OrigDecreaseReleased)(id,SEL,id)=NULL;
 static void (*OrigGoogleFunnel)(id,SEL,BOOL)=NULL;
-static void (*OrigSocketUp)(id,SEL,id)=NULL,(*OrigSocketDown)(id,SEL,id)=NULL;
 static void (*OrigHandleVolumeUp)(id,SEL,id)=NULL,(*OrigHandleVolumeDown)(id,SEL,id)=NULL;
 
 static void HookIncreaseVolume(id self,SEL cmd){ if(OrigIncreaseVolume)OrigIncreaseVolume(self,cmd);SCKeyDown(YES); }
