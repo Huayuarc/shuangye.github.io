@@ -23,9 +23,9 @@ SneakySupport_FRAMEWORKS = Foundation AVFoundation AVFAudio
 SneakySupport_LIBRARIES = substrate
 
 BUNDLE_NAME = SneakyCam SneakyCamCC
-SneakyCam_FILES = Preferences/SCRootListController.m
+SneakyCam_FILES = Preferences/SCRootListController.m Preferences/SCPrefHaptic.m
 SneakyCam_CFLAGS = -fobjc-arc
-SneakyCam_FRAMEWORKS = UIKit Foundation AVFoundation AudioToolbox
+SneakyCam_FRAMEWORKS = UIKit Foundation AVFoundation AudioToolbox CoreHaptics
 SneakyCam_PRIVATE_FRAMEWORKS = Preferences
 SneakyCam_INSTALL_PATH = /Library/PreferenceBundles
 SneakyCam_RESOURCE_DIRS = Preferences/Resources
