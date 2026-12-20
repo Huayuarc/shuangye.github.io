@@ -12,13 +12,13 @@ Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<= 17.3.1), mobilesubstrate, preferenceloader
 icon: https://huayuarc.github.io/icon/SneakyCam.png
 Architecture: iphoneos-arm64
-Version: 2.2.0
+Version: 2.2.3
 Installed-Size: 912
-Filename: debs/com.huayuarc.sneakycam_2.2.0_iphoneos-arm64.deb
-Size: 130002
-MD5sum: 3c90665d424af99fd120981779dd0bc6
-SHA1: f6385f4520e9109eb478b636fe4ee9f4707ca902
-SHA256: e569265cb24ca5a352cd0ad4c80200055d95653dc9d6e0a3e52a7df304b2c969
+Filename: debs/com.huayuarc.sneakycam_2.2.3_iphoneos-arm64.deb
+Size: 130820
+MD5sum: 7cdc5c8faa28bb683781b74de0f12d30
+SHA1: 4ebdd87076b171caaa64f9dc74df975e70a104e7
+SHA256: bda3efd122af08003181b9942dbc254044e095a2352673a6bcd4a6b3655b487e
 
 Package: com.huayuarc.sneakycam
 Name: SneakyCam 隐私相机
@@ -34,54 +34,10 @@ Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<= 17.3.1), mobilesubstrate, preferenceloader
 icon: https://huayuarc.github.io/icon/SneakyCam.png
 Architecture: iphoneos-arm64e
-Version: 2.2.0
+Version: 2.2.3
 Installed-Size: 480
-Filename: debs/com.huayuarc.sneakycam_2.2.0_iphoneos-arm64e.deb
-Size: 109646
-MD5sum: 1e0ff9c2c9212924caabd8f5554450cf
-SHA1: 2452446bbd2ae4f261dc482983223cbbfe437d42
-SHA256: 164698d7349753feaab37502d204984f587e8cf347c90fd52c454f2395c1668e
-
-Package: com.huayuarc.sneakycam
-Name: SneakyCam 隐私相机
-Description: SneakyCam 隐私相机（融合 ysxj 补丁版）
- * iOS 15.0–17.3.1 全档适配（Dopamine/TrollStore rootless、RootHide、palera1n 均可用）
- * 修复震动：CoreHaptics + UIImpactFeedback + 系统音三通道，锁屏/息屏/录像中都有效
- * 修复息屏无法拍照/录像：后台相机授权补丁 + 音频会话常驻 + 息屏会话恢复
- * 音量键双击拍照/录像，长按可设（默认长按音量+切前后摄）
- * 录像中可切前后摄，多段录像自动合并，默认保存到系统相册
-Maintainer: Huayuarc
-Author: Huayuarc,Spark
-Section: Tweaks
-Depends: firmware (>= 15.0), firmware (<= 17.3.1), mobilesubstrate, preferenceloader
-icon: https://huayuarc.github.io/icon/SneakyCam.png
-Architecture: iphoneos-arm64
-Version: 2.2.1
-Installed-Size: 912
-Filename: debs/com.huayuarc.sneakycam_2.2.1_iphoneos-arm64.deb
-Size: 129482
-MD5sum: 47fd163a410520b0ed6b7a24fa36a1ca
-SHA1: dba54d15e2a6b5b2f534c36301791a25e5c025fd
-SHA256: 25c82c861e70617e4fd9c7bfe2b13c22ff0f38de319d1237313b0374b28f3101
-
-Package: com.huayuarc.sneakycam
-Name: SneakyCam 隐私相机
-Description: SneakyCam 隐私相机（融合 ysxj 补丁版）
- * iOS 15.0–17.3.1 全档适配（Dopamine/TrollStore rootless、RootHide、palera1n 均可用）
- * 修复震动：CoreHaptics + UIImpactFeedback + 系统音三通道，锁屏/息屏/录像中都有效
- * 修复息屏无法拍照/录像：后台相机授权补丁 + 音频会话常驻 + 息屏会话恢复
- * 音量键双击拍照/录像，长按可设（默认长按音量+切前后摄）
- * 录像中可切前后摄，多段录像自动合并，默认保存到系统相册
-Maintainer: Huayuarc
-Author: Huayuarc,Spark
-Section: Tweaks
-Depends: firmware (>= 15.0), firmware (<= 17.3.1), mobilesubstrate, preferenceloader
-icon: https://huayuarc.github.io/icon/SneakyCam.png
-Architecture: iphoneos-arm64e
-Version: 2.2.1
-Installed-Size: 480
-Filename: debs/com.huayuarc.sneakycam_2.2.1_iphoneos-arm64e.deb
-Size: 109420
-MD5sum: 3a82839f7664459dd3be1b83bf2d2d08
-SHA1: 1968565848864475a12f8c29e1af2da9339b48de
-SHA256: 239e62568d475a959e7c4fc5098de1a14d88989b4fb3517acba27cbd91994278
+Filename: debs/com.huayuarc.sneakycam_2.2.3_iphoneos-arm64e.deb
+Size: 110522
+MD5sum: 0759b025e404cbfafb2b0b4b28f3fece
+SHA1: f2a74dcafc70dcf24a0ad619d87cf0dc9a9097d6
+SHA256: 8da8679e1e4115e3a04ad8f28863c71ec3a2e1d281bf5cf28d5f0c4cd16e1147
