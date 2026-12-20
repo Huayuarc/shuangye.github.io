@@ -164,13 +164,12 @@ static void SCInstallVolumeHooks(void){
     notify_post("com.spark.SneakyCam.actionstatechanged");
 }
 // 息屏/锁屏状态周期性落盘，设置面板“Show Diagnostics”直接读取
+// 只在主队列稍后执行（SpringBoard 初始化链结束后），避免在 dyld initializer 期间触碰系统单例
 static void SCScreenStateTick(void){
     SCWritePreference(@"ScreenState", SCScreenStateDescription());
 }
 static void SCScheduleScreenStateTicks(void){
-    SCScreenStateInstall(); SCScreenStateTick();
-    for(NSInteger i=0;i<6;i++) dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)((i+1)*5.0*NSEC_PER_SEC)),dispatch_get_main_queue(),^{ SCScreenStateTick(); });
-    SCWritePreference(@"ScreenStateInstalled", @YES);
+    for(NSInteger i=0;i<6;i++) dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)((3.0+i*5.0)*NSEC_PER_SEC)),dispatch_get_main_queue(),^{ SCScreenStateInstall(); SCScreenStateTick(); SCWritePreference(@"ScreenStateInstalled", @YES); });
 }
 
 static void SCScheduleVolumeHookRetries(void){
@@ -236,11 +235,12 @@ static void SCApplicationOpenURL(id self,SEL cmd,id urlObj){
 
 %ctor {
     @autoreleasepool {
-        SCMigratePreferencesIfNeeded();
+        // 关键：constructor 阶段绝不做任何可能触发 SpringBoard 懒加载单例的事
+        // （崩溃报告：SCScreenIsOn → SBBacklightController _sharedInstanceCreateIfNeeded → EXC_BREAKPOINT）
         if(SCIsSpringBoard()){
-            SCScheduleScreenStateTicks();
-            SCHapticPrime();
-            SCScheduleVolumeHookRetries();
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(2.0*NSEC_PER_SEC)),dispatch_get_main_queue(),^{
+                SCScreenStateInstall(); SCHapticPrime(); SCScheduleScreenStateTicks(); SCScheduleVolumeHookRetries();
+            });
             Class sb=NSClassFromString(@"SpringBoard");
             SEL openSel=NSSelectorFromString(@"applicationOpenURL:");
             if(sb&&class_getInstanceMethod(sb,openSel)){ MSHookMessageEx(sb,openSel,(IMP)SCApplicationOpenURL,(IMP*)&SCOrigApplicationOpenURL); }
@@ -253,6 +253,5 @@ static void SCApplicationOpenURL(id self,SEL cmd,id urlObj){
         CFNotificationCenterAddObserver(dc,NULL,SCIndicatorNotification,CFSTR("com.spark.SneakyCam.recordingstatechanged"),NULL,CFNotificationSuspensionBehaviorDeliverImmediately);
         CFNotificationCenterAddObserver(dc,NULL,SCIndicatorNotification,CFSTR("com.spark.SneakyCam.enabledchanged"),NULL,CFNotificationSuspensionBehaviorDeliverImmediately);
         if(SCIsSpringBoard()) dispatch_async(dispatch_get_main_queue(),^{SCUpdateIndicator();});
-        if(!SCEnabled()) [[SCCaptureManager shared] terminateCapture];
     }
 }

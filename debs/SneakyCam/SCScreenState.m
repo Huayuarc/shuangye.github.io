@@ -42,7 +42,7 @@ static BOOL SCBacklightIsOnHook(id self, SEL cmd) {
     SCScreenOnCache = v;
     return v;
 }
-static void SCLockSetLockedHook(id self, SEL cmd, BOOL locked) {
+__attribute__((unused)) static void SCLockSetLockedHook(id self, SEL cmd, BOOL locked) {
     if (SCOrigLockSetLocked) SCOrigLockSetLocked(self, cmd, locked);
     SCLockedCache = locked;
 }
@@ -54,6 +54,10 @@ static BOOL SCHookClassMethod(Class cls, SEL sel, IMP imp, IMP *orig) {
     if (orig) *orig = method_setImplementation(m, imp);
     return YES;
 }
+
+// 安装期防递归：初始化 hook 内部禁止再问系统状态
+static volatile int SCDepth = 0;
+static BOOL SCInsideInstall(void) { return SCDepth > 0; }
 
 static void SCScreenNotify(CFNotificationCenterRef c, void *o, CFStringRef n, const void *obj, CFDictionaryRef u) {
     NSString *name = (__bridge NSString *)n;
@@ -71,6 +75,7 @@ static void SCScreenNotify(CFNotificationCenterRef c, void *o, CFStringRef n, co
 void SCScreenStateInstall(void) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
+        SCDepth = 1;
         // iOS 15/16 的 SBScreenController，iOS 17 部分设备合并进 SBBacklightController
         NSArray *screenClasses = @[@"SBScreenController", @"SBScreenManager", @"SBLocalScreenController"];
         for (NSString *name in screenClasses) {
@@ -86,18 +91,12 @@ void SCScreenStateInstall(void) {
             SCHookClassMethod(backlight, NSSelectorFromString(@"_setBacklightState:animated:"), (IMP)SCBacklightSetOnHook, (IMP *)&SCOrigBacklightSetOn);
             SCHookClassMethod(backlight, NSSelectorFromString(@"screenIsOn"), (IMP)SCBacklightIsOnHook, (IMP *)&SCOrigBacklightIsOn);
         }
-        Class lock = NSClassFromString(@"SBLockScreenManager");
-        if (lock) {
-            SCHookClassMethod(lock, NSSelectorFromString(@"_setUILocked:"), (IMP)SCLockSetLockedHook, (IMP *)&SCOrigLockSetLocked);
-        }
+        // 锁屏状态只走 Darwin 通知：SBLockScreenManager 在 Backlight 初始化链里会被创建，
+        // 此时 hook _setUILocked: 会间接调用我们自己的安装路径 → EXC_BREAKPOINT。
 
         notify_register_check("com.apple.springboard.hasBlankedScreen", &SCScreenOnToken);
         notify_register_check("com.apple.springboard.lockstate", &SCLockStateToken);
-        uint64_t s = 0;
-        if (SCScreenOnToken != NOTIFY_TOKEN_INVALID && notify_get_state(SCScreenOnToken, &s) == NOTIFY_STATUS_OK) SCScreenOnCache = (s == 0); // hasBlankedScreen==1 表示已息屏
-        s = 0;
-        if (SCLockStateToken != NOTIFY_TOKEN_INVALID && notify_get_state(SCLockStateToken, &s) == NOTIFY_STATUS_OK) SCLockedCache = (s != 0);
-
+        SCDepth = 0;
         CFNotificationCenterRef dc = CFNotificationCenterGetDarwinNotifyCenter();
         for (NSString *n in @[@"com.apple.springboard.hasBlankedScreen", @"com.apple.backboard.screenOn", @"com.apple.springboard.lockstate", @"com.apple.springboard.screenchanged"]) {
             CFNotificationCenterAddObserver(dc, NULL, SCScreenNotify, (__bridge CFStringRef)n, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
@@ -106,42 +105,30 @@ void SCScreenStateInstall(void) {
 }
 
 BOOL SCScreenIsLocked(void) {
-    Class lock = NSClassFromString(@"SBLockScreenManager");
-    id mgr = lock ? ((id (*)(id, SEL))objc_msgSend)(lock, NSSelectorFromString(@"sharedInstance")) : nil;
-    if ([mgr respondsToSelector:NSSelectorFromString(@"isUILocked")]) {
-        SCLockedCache = ((BOOL (*)(id, SEL))objc_msgSend)(mgr, NSSelectorFromString(@"isUILocked"));
-    } else if ([mgr respondsToSelector:NSSelectorFromString(@"isLockScreenActive")]) {
-        SCLockedCache = ((BOOL (*)(id, SEL))objc_msgSend)(mgr, NSSelectorFromString(@"isLockScreenActive"));
+    if (SCInsideInstall()) return SCLockedCache;
+    // 只读 Darwin 通知 + 已缓存值；不再对 SBLockScreenManager 取 sharedInstance，
+    // 避免在 SpringBoard 初始化链（Backlight/BackBoard）里触发懒加载递归崩溃。
+    if (SCLockStateToken != NOTIFY_TOKEN_INVALID) {
+        uint64_t s = 0;
+        if (notify_get_state(SCLockStateToken, &s) == NOTIFY_STATUS_OK) SCLockedCache = (s != 0);
     }
     return SCLockedCache;
 }
 
 BOOL SCScreenIsOn(void) {
-    for (NSString *name in @[@"SBScreenController", @"SBScreenManager", @"SBBacklightController"]) {
-        Class cls = NSClassFromString(name);
-        id obj = cls ? ((id (*)(id, SEL))objc_msgSend)(cls, NSSelectorFromString(@"sharedInstance")) : nil;
-        if (!obj) continue;
-        for (NSString *sel in @[@"screenIsOn", @"isScreenOn"]) {
-            SEL s = NSSelectorFromString(sel);
-            if ([obj respondsToSelector:s]) {
-                BOOL v = ((BOOL (*)(id, SEL))objc_msgSend)(obj, s);
-                SCScreenOnCache = v;
-                return v;
-            }
+    if (SCInsideInstall()) return SCScreenOnCache;
+    // hasBlankedScreen 是公共 notify 状态，无需触碰 SpringBoard 类，最安全。
+    if (SCScreenOnToken != NOTIFY_TOKEN_INVALID) {
+        uint64_t s = 0;
+        if (notify_get_state(SCScreenOnToken, &s) == NOTIFY_STATUS_OK) {
+            SCScreenOnCache = (s == 0);
+            return SCScreenOnCache;
         }
     }
     return SCScreenOnCache;
 }
 
 BOOL SCScreenIsBlanked(void) {
-    // hasBlankedScreen 的公共状态更贴近“真实息屏”，优先阅读
-    if (SCScreenOnToken != NOTIFY_TOKEN_INVALID) {
-        uint64_t s = 0;
-        if (notify_get_state(SCScreenOnToken, &s) == NOTIFY_STATUS_OK) {
-            SCScreenOnCache = (s == 0);
-            return (s != 0);
-        }
-    }
     return !SCScreenIsOn();
 }
 

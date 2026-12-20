@@ -73,7 +73,6 @@ static NSString * const SCVideoKey=@"VideoEnabled";
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(screenStateChanged:) name:UIApplicationDidEnterBackgroundNotification object:nil];
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(screenStateChanged:) name:UIApplicationWillResignActiveNotification object:nil];
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(screenStateChanged:) name:UIApplicationDidBecomeActiveNotification object:nil];
-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(screenStateChanged:) name:UIScreenDidConnectNotification object:nil];
     }
     return self;
 }
@@ -280,6 +279,7 @@ static NSString * const SCVideoKey=@"VideoEnabled";
     [self reportStatus:recovered?@"录像恢复请求已提交":@"录像启动请求已接受" haptic:@"toggle"];
 }
 - (void)scheduleVideoRecovery:(NSString *)reason {
+    // 后台/锁屏恢复只在主线程队列调度，避免触碰 SpringBoard 单例初始化链
     if(![self keepLockScreenRecording]||!self.videoDesired||self.userStopping||self.recoveryScheduled)return;
     if(self.restartAttempts>=6){[self reportStatus:@"录像恢复失败：已达到重试上限" haptic:@"error"];self.videoDesired=NO;self.recordingStartPending=NO;return;}
     self.restartAttempts++;self.recoveryScheduled=YES;NSInteger generation=++self.recoveryGeneration;
@@ -317,7 +317,6 @@ static NSString * const SCVideoKey=@"VideoEnabled";
 // 屏幕息屏/点亮/锁屏事件：不主动停会话，只做判定与补光照
 - (void)screenStateChanged:(NSNotification *)note {
     SCHapticReset();
-    SCScreenStateInstall();
     if(!self.videoDesired||self.userStopping) return;
     NSInteger generation=self.recoveryGeneration;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(0.8*NSEC_PER_SEC)),self.queue,^{
