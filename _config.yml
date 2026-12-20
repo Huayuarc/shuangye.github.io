@@ -1,27 +1,14 @@
-# ── 站点基本信息 ──
+# Jekyll 配置：APT 源文件在仓库根目录，不能被 Jekyll 渲染覆盖
 title: 霜叶
 description: 霜叶的博客
 author: Huayuarc
 lang: zh-CN
-
-# ── 域名 ──
-# 如果有自定义域名，取消下面这行的注释并改为你的域名
-# domain: shuangye.github.io
 url: https://shuangye.github.io
 baseurl: ""
-
-# ── 主题 ──
 remote_theme: jekyll/minima
-
-# ── 插件 ──
-plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
-
-# ── 构建配置 ──
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
+jekyll-archives: null
 exclude:
   - .github/
   - Gemfile
@@ -29,3 +16,20 @@ exclude:
   - README.md
   - vendor/
   - sources/
+  - debs/
+  - packages/
+  - depictions/
+  - scripts/
+  - tools/
+  - symbols/
+  - diag/
+  - tweaks/
+  - apelin/
+  - Packages
+  - Packages.xz
+  - Release
+  - CydiaIcon.png
+  - index.html
+  - build-push.sh
+  - pull-debs.sh
+  - AGENTS.md
