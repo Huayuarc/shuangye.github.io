@@ -75,7 +75,7 @@ static void SCCompatPrewriteState(void) {
         chmod(SCCompatStateFilePath.fileSystemRepresentation, 0666);
     } @catch (NSException *e) {}
 }
-static void SCCompatClearPrewrittenState(void) {
+__attribute__((unused)) static void SCCompatClearPrewrittenState(void) {
     if (!SCStatePrewriteEnabled()) return;
     @try {
         NSMutableDictionary *state = [[NSDictionary dictionaryWithContentsOfFile:SCCompatStateFilePath] mutableCopy];
