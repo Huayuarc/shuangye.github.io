@@ -1,0 +1,1207 @@
+# Path: /Users/runner/work/shuangye.github.io/shuangye.github.io/debs/CPUthermal/.theos/obj/arm64e/CPUthermal.dylib
+# Arch: arm64e
+# Object files:
+[  0] linker synthesized
+[  1] /Users/runner/theos/sdks/iPhoneOS16.5.sdk/usr/lib/libobjc.tbd
+[  2] /Users/runner/theos/sdks/iPhoneOS16.5.sdk/System/Library/Frameworks/Foundation.framework/Foundation.tbd
+[  3] /Users/runner/theos/sdks/iPhoneOS16.5.sdk/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd
+[  4] /Users/runner/theos/sdks/iPhoneOS16.5.sdk/System/Library/Frameworks/UIKit.framework/UIKit.tbd
+[  5] /Users/runner/theos/sdks/iPhoneOS16.5.sdk/System/Library/Frameworks/IOKit.framework/IOKit.tbd
+[  6] /Users/runner/theos/vendor/lib/iphone/roothide/libroothide.tbd
+[  7] /Users/runner/work/shuangye.github.io/shuangye.github.io/debs/CPUthermal/.theos/obj/arm64e/Tweak.x.c0ca3ad2.o
+[  8] /Users/runner/theos/sdks/iPhoneOS16.5.sdk/usr/lib/libSystem.tbd
+[  9] /usr/lib/system/libdispatch.dylib
+[ 10] /usr/lib/system/libdyld.dylib
+[ 11] /usr/lib/system/libsystem_blocks.dylib
+[ 12] /usr/lib/system/libsystem_c.dylib
+[ 13] /usr/lib/system/libsystem_kernel.dylib
+[ 14] /usr/lib/system/libsystem_notify.dylib
+[ 15] /usr/lib/system/libsystem_platform.dylib
+[ 16] /usr/lib/system/libsystem_trace.dylib
+[ 17] /usr/lib/system/libunwind.dylib
+[ 18] /Users/runner/theos/vendor/lib/iphone/roothide/CydiaSubstrate.framework/CydiaSubstrate.tbd
+# Sections:
+# Address	Size    	Segment	Section
+0x00004000	0x0000BE54	__TEXT	__text
+0x0000FE54	0x000004C0	__TEXT	__auth_stubs
+0x00010320	0x000006C0	__TEXT	__objc_stubs
+0x000109E0	0x00000008	__TEXT	__init_offsets
+0x000109F0	0x00000070	__TEXT	__const
+0x00010A60	0x00000178	__TEXT	__gcc_except_tab
+0x00010BD8	0x00000BFF	__TEXT	__cstring
+0x000117D7	0x00000DCF	__TEXT	__objc_methname
+0x000125A6	0x00000001	__TEXT	__objc_classname
+0x000125A8	0x000002C0	__TEXT	__unwind_info
+0x00014000	0x00000198	__TEXT	__oslogstring
+0x00018000	0x00000270	__DATA_CONST	__auth_got
+0x00018270	0x00000060	__DATA_CONST	__got
+0x000182D0	0x00000480	__DATA_CONST	__const
+0x00018750	0x00000340	__DATA_CONST	__cfstring
+0x00018A90	0x00000008	__DATA_CONST	__objc_imageinfo
+0x00018A98	0x000000A8	__DATA_CONST	__objc_arraydata
+0x00018B40	0x00000030	__DATA_CONST	__objc_arrayobj
+0x0001C000	0x00000458	__DATA	__objc_selrefs
+0x0001C458	0x00000048	__DATA	__objc_classrefs
+0x0001C4A0	0x00000014	__DATA	__data
+0x0001C4B8	0x00000048	__DATA	__thread_vars
+0x0001C500	0x00000003	__DATA	__thread_bss
+0x0001C508	0x000005D0	__DATA	__bss
+# Symbols:
+# Address	Size    	File  Name
+0x00000000	0x00000000	[  0] ___dso_handle
+0x00004000	0x000005E8	[  7] __logosLocalCtor_88042fb1
+0x000045E8	0x000003C4	[  7] _loadPrefs
+0x000049AC	0x00000058	[  7] _CPUthermalRuntimeLog
+0x00004A04	0x000001C4	[  7] _hooked_IOServiceSetProperty
+0x00004BC8	0x0000008C	[  7] _CPUthermalForceNominalPressure
+0x00004C54	0x00000004	[  7] _onPuppetEvent
+0x00004C58	0x0000004C	[  7] _onSettingsChanged
+0x00004CA4	0x00000004	[  7] ____logosLocalCtor_88042fb1_block_invoke
+0x00004CA8	0x0000006C	[  7] _CPUthermalStartBacklightAuditTimer
+0x00004D14	0x00000F78	[  7] __logosLocalInit
+0x00005C8C	0x00000038	[  7] __logos_method$_ungrouped$CommonProduct$getPotentialForcedThermalLevel$
+0x00005CC4	0x00000038	[  7] __logos_method$_ungrouped$CommonProduct$getPotentialForcedThermalPressureLevel
+0x00005CFC	0x00000098	[  7] __logos_method$_ungrouped$CommonProduct$initProduct$
+0x00005D94	0x00000044	[  7] __logos_method$_ungrouped$CommonProduct$tryTakeAction
+0x00005DD8	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$simulateLightThermalPressure
+0x00005E18	0x00000058	[  7] __logos_method$_ungrouped$CommonProduct$updatePowerzoneTelemetry
+0x00005E70	0x000000B0	[  7] __logos_method$_ungrouped$CommonProduct$setIsCPMSMitigationEnabled$
+0x00005F20	0x0000005C	[  7] __logos_method$_ungrouped$CommonProduct$isCPMSMitigationEnabled
+0x00005F7C	0x00000058	[  7] __logos_method$_ungrouped$CommonProduct$evaluteMitigationMaxLoadingIndex
+0x00005FD4	0x00000058	[  7] __logos_method$_ungrouped$CommonProduct$probeAllSupervisorControlLoadingIndex
+0x0000602C	0x00000070	[  7] __logos_method$_ungrouped$CommonProduct$getCurrentMaxLIForComponent$
+0x0000609C	0x0000005C	[  7] __logos_method$_ungrouped$CommonProduct$maxControlEffort
+0x000060F8	0x0000005C	[  7] __logos_method$_ungrouped$CommonProduct$mitigationsFullyReleased
+0x00006154	0x0000006C	[  7] __logos_method$_ungrouped$CommonProduct$updateAllThermalLoad$
+0x000061C0	0x00000068	[  7] __logos_method$_ungrouped$CommonProduct$setThermalState$
+0x00006228	0x00000038	[  7] __logos_method$_ungrouped$CommonProduct$thermalState
+0x00006260	0x00000038	[  7] __logos_method$_ungrouped$CommonProduct$thermalPressureLevel
+0x00006298	0x00000038	[  7] __logos_method$_ungrouped$CommonProduct$componentThermalStatusLevel
+0x000062D0	0x00000068	[  7] __logos_method$_ungrouped$CommonProduct$setComponentThermalStatusLevel$
+0x00006338	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$handleMCSThermalPressure
+0x00006378	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$emitThermalMitigationNotifications
+0x000063B8	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$emitThermalTrendNotifications
+0x000063F8	0x00000038	[  7] __logos_method$_ungrouped$CommonProduct$isSendingMaxTempToDisplayDriverEnabled
+0x00006430	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$enableSendingMaxTempToDisplayDriver
+0x00006470	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$updateDisplayDriver$
+0x000064B0	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$sendMaxTempToDisplayDriver$
+0x000064F0	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$send2DGridTempsToDisplayDriver$
+0x00006530	0x00000040	[  7] __logos_method$_ungrouped$CommonProduct$updateContextualClamp
+0x00006570	0x000000CC	[  7] __logos_method$_ungrouped$HidSensors$handleTemperatureEvent$service$
+0x0000663C	0x000000D0	[  7] __logos_method$_ungrouped$ThermalManager$getConfigurationFor$
+0x0000670C	0x00000058	[  7] __logos_method$_ungrouped$ThermalManager$hintComponentControlTakeAction
+0x00006764	0x00000058	[  7] __logos_method$_ungrouped$ThermalManager$probeAllSupervisorControlLoadingIndex
+0x000067BC	0x00000038	[  7] __logos_method$_ungrouped$ThermalManager$getPotentialForcedThermalPressureLevel
+0x000067F4	0x00000060	[  7] __logos_method$_ungrouped$MitigationController$initForFastLoop$noDisplay$powerSaveParams$powerZoneParams$
+0x00006854	0x000000B0	[  7] __logos_method$_ungrouped$MitigationController$setCPMSMitigationsEnabled$
+0x00006904	0x0000005C	[  7] __logos_method$_ungrouped$MitigationController$powerSaveActive
+0x00006960	0x0000000C	[  7] __logos_method$_ungrouped$MitigationController$setPowerSaveToken$
+0x0000696C	0x000000B4	[  7] __logos_method$_ungrouped$MitigationController$setCPULevel$
+0x00006A20	0x00000098	[  7] __logos_method$_ungrouped$MitigationController$setDVD1Level$
+0x00006AB8	0x000000D4	[  7] __logos_method$_ungrouped$MitigationController$updateCPU
+0x00006B8C	0x00000048	[  7] __logos_method$_ungrouped$MitigationController$updateGPU
+0x00006BD4	0x00000048	[  7] __logos_method$_ungrouped$MitigationController$updatePackage
+0x00006C1C	0x000000B0	[  7] __logos_method$_ungrouped$MitigationController$setCPULowPowerTarget$
+0x00006CCC	0x00000078	[  7] __logos_method$_ungrouped$MitigationController$setPackageLowPowerTarget
+0x00006D44	0x000000FC	[  7] __logos_method$_ungrouped$MitigationController$setMaxCPUPowerTarget$useLegacyPath$setProperty$
+0x00006E40	0x000000B8	[  7] __logos_method$_ungrouped$MitigationController$setCPUPowerCeiling$fromDecisionSource$
+0x00006EF8	0x000000B8	[  7] __logos_method$_ungrouped$MitigationController$setCPUPowerCeiling$forDVD1Contributor$
+0x00006FB0	0x000000B8	[  7] __logos_method$_ungrouped$MitigationController$setCPUPowerFloor$fromDecisionSource$
+0x00007068	0x000000B0	[  7] __logos_method$_ungrouped$MitigationController$setCPUPowerZoneTarget$
+0x00007118	0x000000A0	[  7] __logos_method$_ungrouped$MitigationController$setGPUPowerCeiling$fromDecisionSource$
+0x000071B8	0x000000A0	[  7] __logos_method$_ungrouped$MitigationController$setGPUPowerFloor$fromDecisionSource$
+0x00007258	0x000000A0	[  7] __logos_method$_ungrouped$MitigationController$setPackagePowerCeiling$fromDecisionSource$
+0x000072F8	0x000000A0	[  7] __logos_method$_ungrouped$MitigationController$setPackagePowerFloor$fromDecisionSource$
+0x00007398	0x00000094	[  7] __logos_method$_ungrouped$MitigationController$setGPUPowerZoneTarget$
+0x0000742C	0x00000094	[  7] __logos_method$_ungrouped$MitigationController$setSGXLevel$
+0x000074C0	0x00000094	[  7] __logos_method$_ungrouped$MitigationController$setMaxPackagePower$
+0x00007554	0x00000094	[  7] __logos_method$_ungrouped$MitigationController$setMaxGraphicsDrivePowerTarget$
+0x000075E8	0x0000009C	[  7] __logos_method$_ungrouped$MitigationController$setPackagePowerBudgetDirect$withDetails$
+0x00007684	0x00000290	[  7] __logos_method$_ungrouped$MitigationController$setServiceProperty$key$value$scaleToFixedPoint$
+0x00007914	0x000000B4	[  7] __logos_method$_ungrouped$MitigationController$setDieTempControllerProperty$level$scaleToFixedPoint$
+0x000079C8	0x0000012C	[  7] __logos_meta_method$_ungrouped$NSDictionary$dictionaryWithContentsOfFile$
+0x00007AF4	0x00000058	[  7] __logos_method$_ungrouped$TableDrivenDecisionTree$evaluateDecisionTree
+0x00007B4C	0x00000058	[  7] __logos_method$_ungrouped$TableDrivenDecisionTree$actionComponentControl
+0x00007BA4	0x00000058	[  7] __logos_method$_ungrouped$TableDrivenDecisionTree$readReleaseRateForAllComponents
+0x00007BFC	0x00000070	[  7] __logos_method$_ungrouped$TableDrivenDecisionTree$getReleaseRateForComponent$
+0x00007C6C	0x00000038	[  7] __logos_method$_ungrouped$NotificationManager$updateThermalPressureLevelNotification$shouldForceThermalPressure$
+0x00007CA4	0x00000040	[  7] __logos_method$_ungrouped$NotificationManager$updateThermalNotification$
+0x00007CE4	0x00000068	[  7] __logos_method$_ungrouped$NotificationManager$setThermalPressureLevelNotification$
+0x00007D4C	0x00000040	[  7] __logos_method$_ungrouped$NotificationManager$updateThermalMitigationNotification$
+0x00007D8C	0x00000040	[  7] __logos_method$_ungrouped$NotificationManager$updatetimeToMitigateNotification$AndReasonCode$
+0x00007DCC	0x00000078	[  7] __logos_method$_ungrouped$SupervisorControl$calculateControlEffort$trigger$
+0x00007E44	0x00000070	[  7] __logos_method$_ungrouped$SupervisorControl$maxLIForComponent$
+0x00007EB4	0x00000078	[  7] __logos_method$_ungrouped$SupervisorControl$releaseMaxLIForComponent$releaseRate$
+0x00007F2C	0x00000038	[  7] __logos_method$_ungrouped$SupervisorControl$shouldForceThermalLevelForThreshold$
+0x00007F64	0x00000038	[  7] __logos_method$_ungrouped$SupervisorControl$shouldEnforceLightThermalPressure
+0x00007F9C	0x0000006C	[  7] __logos_method$_ungrouped$ComponentControl$updatePowerParameters$
+0x00008008	0x00000078	[  7] __logos_method$_ungrouped$ComponentControl$setMaxLoadingIndex$releaseIndex$
+0x00008080	0x0000005C	[  7] __logos_method$_ungrouped$ComponentControl$setMaxLoadingIndex$
+0x000080DC	0x0000005C	[  7] __logos_method$_ungrouped$ComponentControl$maxLoadingIndex
+0x00008138	0x0000005C	[  7] __logos_method$_ungrouped$ComponentControl$shouldDoCPMSActions
+0x00008194	0x0000005C	[  7] __logos_method$_ungrouped$ComponentControl$setCPMSMitigationState$
+0x000081F0	0x00000068	[  7] __logos_method$_ungrouped$BackLightCC$setMaxLICeiling$
+0x00008258	0x00000068	[  7] __logos_method$_ungrouped$BackLightCC$setMaxLICeilingSoft$
+0x000082C0	0x00000038	[  7] __logos_method$_ungrouped$BackLightCC$shouldSuppressMitigations
+0x000082F8	0x000002BC	[  7] __logos_method$_ungrouped$BackLightCC$setBrightnessKey$value$
+0x000085B4	0x00000058	[  7] __logos_method$_ungrouped$CPMSHelper$publishDetailedMitigationArrayToCPMS
+0x0000860C	0x00000074	[  7] __logos_method$_ungrouped$CPMSHelper$addToCPMSMitigationArray$forComponent$
+0x00008680	0x00000088	[  7] __logos_method$_ungrouped$CPMSHelper$addToCPMSMitigationArray$withDetails$forComponent$
+0x00008708	0x00000134	[  7] __logos_function$_ungrouped$IOServiceOpen
+0x0000883C	0x000000C0	[  7] __logos_function$_ungrouped$IOServiceClose
+0x000088FC	0x0000000C	[  7] __logos_function$_ungrouped$IOConnectCallMethod
+0x00008908	0x0000000C	[  7] __logos_function$_ungrouped$IOConnectCallStructMethod
+0x00008914	0x000001B4	[  7] __logos_function$_ungrouped$IORegistryEntrySetCFProperty
+0x00008AC8	0x00000334	[  7] __logos_function$_ungrouped$IORegistryEntrySetCFProperties
+0x00008DFC	0x00000574	[  7] _CPUthermalReadMutablePrefs
+0x00009370	0x00000284	[  7] _CPUthermalWritePrefs
+0x000095F4	0x000005FC	[  7] _CPUthermalLegacyPrefPaths
+0x00009BF0	0x000001D0	[  7] _CPUthermalPrefDeletionAllowed
+0x00009DC0	0x000000CC	[  7] _CPUthermalSameFile
+0x00009E8C	0x00000124	[  7] _CPUthermalWritePrefsAtPathVerified
+0x00009FB0	0x000000E8	[  7] _CPUthermalRootHidePrefPathForRoot
+0x0000A098	0x00000108	[  7] _CPUthermalRootlessPrefPath
+0x0000A1A0	0x0000043C	[  7] _CPUthermalCurrentRootHideRoot
+0x0000A5DC	0x00000048	[  7] ___CPUthermalRuntimeLog_block_invoke
+0x0000A624	0x0000010C	[  7] _isNetworkThrottleProperty
+0x0000A730	0x0000059C	[  7] _keyIsBacklightThermalLimit
+0x0000ACCC	0x00000114	[  7] _backlightReplacementMatchingValue
+0x0000ADE0	0x000000F8	[  7] _CPUthermalRecommitUserBrightnessSoon
+0x0000AED8	0x0000005C	[  7] _shouldApplyFullCPUProtection
+0x0000AF34	0x00000740	[  7] _keyIsThermalThrottleProperty
+0x0000B674	0x000003D0	[  7] _keyIsDisplayLifecycleProperty
+0x0000BA44	0x000000E4	[  7] _CPUthermalRememberBacklightMaximum
+0x0000BB28	0x00000070	[  7] _CPUthermalScreenIsBlanked
+0x0000BB98	0x00000004	[  7] ___CPUthermalRecommitUserBrightnessSoon_block_invoke
+0x0000BB9C	0x00000058	[  7] ___onSettingsChanged_block_invoke
+0x0000BBF4	0x000001F0	[  7] _applyPowerModeToRuntime
+0x0000BDE4	0x00000058	[  7] _CPUthermalEngineQueue
+0x0000BE3C	0x00000184	[  7] _applyLowPowerLimitsToTrackedControllers
+0x0000BFC0	0x000000D0	[  7] _scheduleLowPowerApplyPulse
+0x0000C090	0x00000058	[  7] _applyFullPowerToCommonProduct
+0x0000C0E8	0x00000234	[  7] _restoreFullPowerToTrackedControllers
+0x0000C31C	0x0000005C	[  7] _shouldApplyLowPowerLimit
+0x0000C378	0x0000007C	[  7] _trackedPowerControllersSnapshot
+0x0000C3F4	0x00000090	[  7] _trackPowerController
+0x0000C484	0x00000168	[  7] _applyExplicitLowPowerBudgets
+0x0000C5EC	0x000000F8	[  7] _forceCPUPerformanceLevelOnController
+0x0000C6E4	0x000000B8	[  7] _setRequestedFloors
+0x0000C79C	0x000000A4	[  7] _sendSetMaxCPUPowerTarget
+0x0000C840	0x00000344	[  7] _sendTwoIntegerArguments
+0x0000CB84	0x00000068	[  7] _setMaxCPUPowerTargetUsesCFString
+0x0000CBEC	0x0000003C	[  7] ___cpuMaxPowerPropertyName_block_invoke
+0x0000CC28	0x000000E0	[  7] _methodArgumentTypeCode
+0x0000CD08	0x00000218	[  7] _CPUthermalSetCPUPropertyOnService
+0x0000CF20	0x00000008	[  7] ___scheduleLowPowerApplyPulse_block_invoke
+0x0000CF28	0x00000130	[  7] _runLowPowerApplyPulse
+0x0000D058	0x0000000C	[  7] ___runLowPowerApplyPulse_block_invoke
+0x0000D064	0x00000058	[  7] _commonProductSnapshot
+0x0000D0BC	0x00000324	[  7] _applyFullPowerBudgetsOnController
+0x0000D3E0	0x00000008	[  7] ___scheduleFullPowerRecoveryPulse_block_invoke
+0x0000D3E8	0x00000134	[  7] _runFullPowerRecoveryPulse
+0x0000D51C	0x0000000C	[  7] ___runFullPowerRecoveryPulse_block_invoke
+0x0000D528	0x00000044	[  7] ___CPUthermalEngineQueue_block_invoke
+0x0000D56C	0x00000008	[  7] ___registerThermalLevelResetObservers_block_invoke
+0x0000D574	0x000000DC	[  7] _handleThermalLevelNotification
+0x0000D650	0x00000008	[  7] ___registerThermalLevelResetObservers_block_invoke_2
+0x0000D658	0x00000170	[  7] _CPUthermalFastDimmingRepair
+0x0000D7C8	0x0000038C	[  7] _CPUthermalCaptureExistingBacklightMaximum
+0x0000DB54	0x00000228	[  7] _CPUthermalRaiseExistingBacklightLimits
+0x0000DD7C	0x00000264	[  7] _CPUthermalMaximumNumericInValue
+0x0000DFE0	0x00000048	[  7] ___registerScreenWakeObservers_block_invoke
+0x0000E028	0x00000008	[  7] ___registerScreenWakeObservers_block_invoke_2
+0x0000E030	0x00000044	[  7] _handleBlankedScreenToken
+0x0000E074	0x00000140	[  7] _restoreUserModeAfterWake
+0x0000E1B4	0x00000028	[  7] ___CPUthermalStartBacklightAuditTimer_block_invoke
+0x0000E1DC	0x00000234	[  7] _CPUthermalFastCapTick
+0x0000E410	0x00000128	[  7] _CPUthermalBacklightAuditTick
+0x0000E538	0x00000004	[  7] ___CPUthermalFastCapTick_block_invoke
+0x0000E53C	0x00000004	[  7] ___CPUthermalBacklightAuditTick_block_invoke
+0x0000E540	0x00000004	[  7] ____logos_method$_ungrouped$CommonProduct$initProduct$_block_invoke
+0x0000E544	0x000000B0	[  7] _correctNominalStateIfNeeded
+0x0000E5F4	0x0000014C	[  7] _patchThermalPlist
+0x0000E740	0x00000838	[  7] _CPUthermalPatchBacklightControl
+0x0000EF78	0x0000038C	[  7] _CPUthermalPatchBacklightNode
+0x0000F304	0x00000150	[  7] _CPUthermalMaximumElementOfBacklightArray
+0x0000F454	0x000000C4	[  7] _CPUthermalIsDisplayMitigationKey
+0x0000F518	0x000000BC	[  7] _CPUthermalZeroDisplayMitigationValue
+0x0000F5D4	0x00000088	[  7] ___CPUthermalScheduleBacklightRecovery_block_invoke
+0x0000F65C	0x00000004	[  7] ____logos_method$_ungrouped$MitigationController$initForFastLoop$noDisplay$powerSaveParams$powerZoneParams$_block_invoke
+0x0000F660	0x000000F0	[  7] _reassertLowPowerStateWithoutUpdate
+0x0000F750	0x00000160	[  7] _CPUthermalIsThermalServiceKey
+0x0000F8B0	0x000000D4	[  7] _CPUthermalKeyDescription
+0x0000F984	0x000002A0	[  7] _CPUthermalKeyIsBacklightCap
+0x0000FC24	0x00000110	[  7] _CPUthermalRaiseBacklightCapValue
+0x0000FD34	0x00000018	[  7] ____logos_method$_ungrouped$MitigationController$setServiceProperty$key$value$scaleToFixedPoint$_block_invoke
+0x0000FD4C	0x00000008	[  7] ___copy_helper_block_e8_32s
+0x0000FD54	0x00000008	[  7] ___destroy_helper_block_e8_32s
+0x0000FD5C	0x00000018	[  7] ____logos_method$_ungrouped$BackLightCC$setBrightnessKey$value$_block_invoke
+0x0000FD74	0x00000018	[  7] ____logos_method$_ungrouped$BackLightCC$setBrightnessKey$value$_block_invoke.457
+0x0000FD8C	0x00000014	[  7] _OUTLINED_FUNCTION_0
+0x0000FDA0	0x00000014	[  7] _CPUthermalRuntimeLog.cold.1
+0x0000FDB4	0x00000004	[  7] __logos_method$_ungrouped$MitigationController$setMaxCPUPowerTarget$useLegacyPath$setProperty$.cold.1
+0x0000FDB8	0x00000014	[  7] _CPUthermalEngineQueue.cold.1
+0x0000FDCC	0x00000004	[  7] _sendSetMaxCPUPowerTarget.cold.1
+0x0000FDD0	0x00000084	[  7] _CPUthermalSetCPUPropertyOnService.cold.1
+0x0000FE54	0x00000010	[  3] _CFAbsoluteTimeGetCurrent.auth_stub
+0x0000FE64	0x00000010	[  3] _CFDictionaryGetCount.auth_stub
+0x0000FE74	0x00000010	[  3] _CFDictionaryGetTypeID.auth_stub
+0x0000FE84	0x00000010	[  3] _CFGetTypeID.auth_stub
+0x0000FE94	0x00000010	[  3] _CFNotificationCenterAddObserver.auth_stub
+0x0000FEA4	0x00000010	[  3] _CFNotificationCenterGetDarwinNotifyCenter.auth_stub
+0x0000FEB4	0x00000010	[  3] _CFNumberCreate.auth_stub
+0x0000FEC4	0x00000010	[  3] _CFNumberGetTypeID.auth_stub
+0x0000FED4	0x00000010	[  3] _CFNumberGetValue.auth_stub
+0x0000FEE4	0x00000010	[  3] _CFRelease.auth_stub
+0x0000FEF4	0x00000010	[  3] _CFStringCreateWithCString.auth_stub
+0x0000FF04	0x00000010	[  3] _CFStringGetTypeID.auth_stub
+0x0000FF14	0x00000010	[  5] _IOIteratorNext.auth_stub
+0x0000FF24	0x00000010	[  5] _IOObjectRelease.auth_stub
+0x0000FF34	0x00000010	[  5] _IORegistryCreateIterator.auth_stub
+0x0000FF44	0x00000010	[  5] _IORegistryEntryCreateCFProperty.auth_stub
+0x0000FF54	0x00000010	[  5] _IORegistryEntryGetName.auth_stub
+0x0000FF64	0x00000010	[  5] _IORegistryEntrySetCFProperty.auth_stub
+0x0000FF74	0x00000010	[  5] _IOServiceGetMatchingService.auth_stub
+0x0000FF84	0x00000010	[  5] _IOServiceMatching.auth_stub
+0x0000FF94	0x00000010	[ 18] _MSHookFunction.auth_stub
+0x0000FFA4	0x00000010	[ 18] _MSHookMessageEx.auth_stub
+0x0000FFB4	0x00000010	[  2] _NSSelectorFromString.auth_stub
+0x0000FFC4	0x00000010	[ 17] __Unwind_Resume.auth_stub
+0x0000FFD4	0x00000010	[ 12] ___stack_chk_fail.auth_stub
+0x0000FFE4	0x00000010	[ 16] __os_log_error_impl.auth_stub
+0x0000FFF4	0x00000010	[ 16] __os_log_impl.auth_stub
+0x00010004	0x00000010	[ 13] _chmod.auth_stub
+0x00010014	0x00000010	[ 13] _chown.auth_stub
+0x00010024	0x00000010	[  1] _class_getInstanceMethod.auth_stub
+0x00010034	0x00000010	[  9] _dispatch_after.auth_stub
+0x00010044	0x00000010	[  9] _dispatch_async.auth_stub
+0x00010054	0x00000010	[  9] _dispatch_get_global_queue.auth_stub
+0x00010064	0x00000010	[  9] _dispatch_once.auth_stub
+0x00010074	0x00000010	[  9] _dispatch_queue_create.auth_stub
+0x00010084	0x00000010	[  9] _dispatch_time.auth_stub
+0x00010094	0x00000010	[ 10] _dlopen.auth_stub
+0x000100A4	0x00000010	[ 10] _dlsym.auth_stub
+0x000100B4	0x00000010	[ 12] _memchr.auth_stub
+0x000100C4	0x00000010	[  1] _method_getArgumentType.auth_stub
+0x000100D4	0x00000010	[  1] _method_getNumberOfArguments.auth_stub
+0x000100E4	0x00000010	[  1] _method_getReturnType.auth_stub
+0x000100F4	0x00000010	[  1] _method_getTypeEncoding.auth_stub
+0x00010104	0x00000010	[ 14] _notify_cancel.auth_stub
+0x00010114	0x00000010	[ 14] _notify_get_state.auth_stub
+0x00010124	0x00000010	[ 14] _notify_post.auth_stub
+0x00010134	0x00000010	[ 14] _notify_register_check.auth_stub
+0x00010144	0x00000010	[ 14] _notify_register_dispatch.auth_stub
+0x00010154	0x00000010	[ 14] _notify_set_state.auth_stub
+0x00010164	0x00000010	[  1] _objc_alloc_init.auth_stub
+0x00010174	0x00000010	[  1] _objc_autoreleasePoolPop.auth_stub
+0x00010184	0x00000010	[  1] _objc_autoreleasePoolPush.auth_stub
+0x00010194	0x00000010	[  1] _objc_autoreleaseReturnValue.auth_stub
+0x000101A4	0x00000010	[  1] _objc_begin_catch.auth_stub
+0x000101B4	0x00000010	[  1] _objc_end_catch.auth_stub
+0x000101C4	0x00000010	[  1] _objc_enumerationMutation.auth_stub
+0x000101D4	0x00000010	[  1] _objc_exception_rethrow.auth_stub
+0x000101E4	0x00000010	[  1] _objc_getClass.auth_stub
+0x000101F4	0x00000010	[  1] _objc_msgSend.auth_stub
+0x00010204	0x00000010	[  1] _objc_opt_class.auth_stub
+0x00010214	0x00000010	[  1] _objc_opt_isKindOfClass.auth_stub
+0x00010224	0x00000010	[  1] _objc_opt_respondsToSelector.auth_stub
+0x00010234	0x00000010	[  1] _objc_release.auth_stub
+0x00010244	0x00000010	[  1] _objc_retain.auth_stub
+0x00010254	0x00000010	[  1] _objc_retainAutorelease.auth_stub
+0x00010264	0x00000010	[  1] _objc_retainAutoreleasedReturnValue.auth_stub
+0x00010274	0x00000010	[  1] _objc_terminate.auth_stub
+0x00010284	0x00000010	[  1] _object_getClass.auth_stub
+0x00010294	0x00000010	[ 16] _os_log_create.auth_stub
+0x000102A4	0x00000010	[ 16] _os_log_type_enabled.auth_stub
+0x000102B4	0x00000010	[ 15] _os_unfair_lock_lock.auth_stub
+0x000102C4	0x00000010	[ 15] _os_unfair_lock_unlock.auth_stub
+0x000102D4	0x00000010	[ 13] _stat.auth_stub
+0x000102E4	0x00000010	[ 12] _strcmp.auth_stub
+0x000102F4	0x00000010	[ 12] _strlen.auth_stub
+0x00010304	0x00000010	[ 12] _strstr.auth_stub
+0x00010320	0x00000020	[  0] _objc_msgSend$UTF8String
+0x00010340	0x00000020	[  0] _objc_msgSend$addObject:
+0x00010360	0x00000020	[  0] _objc_msgSend$allKeys
+0x00010380	0x00000020	[  0] _objc_msgSend$allObjects
+0x000103A0	0x00000020	[  0] _objc_msgSend$allValues
+0x000103C0	0x00000020	[  0] _objc_msgSend$array
+0x000103E0	0x00000020	[  0] _objc_msgSend$arrayWithCapacity:
+0x00010400	0x00000020	[  0] _objc_msgSend$arrayWithObjects:count:
+0x00010420	0x00000020	[  0] _objc_msgSend$attributesOfItemAtPath:error:
+0x00010440	0x00000020	[  0] _objc_msgSend$boolValue
+0x00010460	0x00000020	[  0] _objc_msgSend$caseInsensitiveCompare:
+0x00010480	0x00000020	[  0] _objc_msgSend$compare:
+0x000104A0	0x00000020	[  0] _objc_msgSend$containsObject:
+0x000104C0	0x00000020	[  0] _objc_msgSend$containsString:
+0x000104E0	0x00000020	[  0] _objc_msgSend$contentsOfDirectoryAtPath:error:
+0x00010500	0x00000020	[  0] _objc_msgSend$copy
+0x00010520	0x00000020	[  0] _objc_msgSend$count
+0x00010540	0x00000020	[  0] _objc_msgSend$countByEnumeratingWithState:objects:count:
+0x00010560	0x00000020	[  0] _objc_msgSend$createDirectoryAtPath:withIntermediateDirectories:attributes:error:
+0x00010580	0x00000020	[  0] _objc_msgSend$defaultManager
+0x000105A0	0x00000020	[  0] _objc_msgSend$description
+0x000105C0	0x00000020	[  0] _objc_msgSend$destinationOfSymbolicLinkAtPath:error:
+0x000105E0	0x00000020	[  0] _objc_msgSend$dictionaryWithContentsOfFile:
+0x00010600	0x00000020	[  0] _objc_msgSend$distantPast
+0x00010620	0x00000020	[  0] _objc_msgSend$doubleValue
+0x00010640	0x00000020	[  0] _objc_msgSend$fileExistsAtPath:
+0x00010660	0x00000020	[  0] _objc_msgSend$fileExistsAtPath:isDirectory:
+0x00010680	0x00000020	[  0] _objc_msgSend$fileSystemRepresentation
+0x000106A0	0x00000020	[  0] _objc_msgSend$firstObject
+0x000106C0	0x00000020	[  0] _objc_msgSend$hasPrefix:
+0x000106E0	0x00000020	[  0] _objc_msgSend$hasSuffix:
+0x00010700	0x00000020	[  0] _objc_msgSend$intValue
+0x00010720	0x00000020	[  0] _objc_msgSend$isEqualToDictionary:
+0x00010740	0x00000020	[  0] _objc_msgSend$isEqualToString:
+0x00010760	0x00000020	[  0] _objc_msgSend$length
+0x00010780	0x00000020	[  0] _objc_msgSend$lowercaseString
+0x000107A0	0x00000020	[  0] _objc_msgSend$mutableCopy
+0x000107C0	0x00000020	[  0] _objc_msgSend$numberWithBool:
+0x000107E0	0x00000020	[  0] _objc_msgSend$numberWithDouble:
+0x00010800	0x00000020	[  0] _objc_msgSend$numberWithInt:
+0x00010820	0x00000020	[  0] _objc_msgSend$numberWithLongLong:
+0x00010840	0x00000020	[  0] _objc_msgSend$objectForKey:
+0x00010860	0x00000020	[  0] _objc_msgSend$objectForKeyedSubscript:
+0x00010880	0x00000020	[  0] _objc_msgSend$putDeviceInThermalSimulationMode:
+0x000108A0	0x00000020	[  0] _objc_msgSend$removeItemAtPath:error:
+0x000108C0	0x00000020	[  0] _objc_msgSend$removeObjectForKey:
+0x000108E0	0x00000020	[  0] _objc_msgSend$setObject:forKey:
+0x00010900	0x00000020	[  0] _objc_msgSend$setObject:forKeyedSubscript:
+0x00010920	0x00000020	[  0] _objc_msgSend$stringByAppendingPathComponent:
+0x00010940	0x00000020	[  0] _objc_msgSend$stringByDeletingLastPathComponent
+0x00010960	0x00000020	[  0] _objc_msgSend$stringByResolvingSymlinksInPath
+0x00010980	0x00000020	[  0] _objc_msgSend$stringWithUTF8String:
+0x000109A0	0x00000020	[  0] _objc_msgSend$weakObjectsHashTable
+0x000109C0	0x00000020	[  0] _objc_msgSend$writeToFile:atomically:
+0x000109E0	0x00000004	[  0] init-offset
+0x000109E4	0x00000004	[  0] init-offset
+0x000109F0	0x00000008	[  7] 8-byte-literal
+0x000109F8	0x00000008	[  7] 8-byte-literal
+0x00010A00	0x00000008	[  7] 8-byte-literal
+0x00010A08	0x00000008	[  7] 8-byte-literal
+0x00010A10	0x00000008	[  7] 8-byte-literal
+0x00010A18	0x00000008	[  7] 8-byte-literal
+0x00010A20	0x00000008	[  7] 8-byte-literal
+0x00010A28	0x00000008	[  7] 8-byte-literal
+0x00010A30	0x00000008	[  7] 8-byte-literal
+0x00010A38	0x00000008	[  7] 8-byte-literal
+0x00010A40	0x00000008	[  7] 8-byte-literal
+0x00010A48	0x00000008	[  7] 8-byte-literal
+0x00010A50	0x00000010	[  7] 16-byte-literal
+0x00010A60	0x0000001C	[  7] GCC_except_table39
+0x00010A7C	0x00000028	[  7] GCC_except_table125
+0x00010AA4	0x0000005C	[  7] GCC_except_table130
+0x00010B00	0x0000002C	[  7] GCC_except_table147
+0x00010B2C	0x00000044	[  7] GCC_except_table156
+0x00010B70	0x00000020	[  7] GCC_except_table162
+0x00010B90	0x0000002C	[  7] GCC_except_table178
+0x00010BBC	0x0000001C	[  7] GCC_except_table180
+0x00010BD8	0x0000000D	[  7] literal string: isolation.56
+0x00010BE5	0x00000009	[  7] literal string: lowPower
+0x00010BEE	0x0000000A	[  7] literal string: fullPower
+0x00010BF8	0x00000031	[  7] literal string: /System/Library/Frameworks/IOKit.framework/IOKit
+0x00010C29	0x00000015	[  7] literal string: IOServiceSetProperty
+0x00010C3E	0x0000001F	[  7] literal string: com.huayuarc.cputhermal.puppet
+0x00010C5D	0x00000006	[  7] literal string: v8@?0
+0x00010C63	0x0000000E	[  7] literal string: CommonProduct
+0x00010C71	0x0000000B	[  7] literal string: HidSensors
+0x00010C7C	0x0000000F	[  7] literal string: ThermalManager
+0x00010C8B	0x00000015	[  7] literal string: MitigationController
+0x00010CA0	0x0000000D	[  7] literal string: NSDictionary
+0x00010CAD	0x00000018	[  7] literal string: TableDrivenDecisionTree
+0x00010CC5	0x00000014	[  7] literal string: NotificationManager
+0x00010CD9	0x00000012	[  7] literal string: SupervisorControl
+0x00010CEB	0x00000011	[  7] literal string: ComponentControl
+0x00010CFC	0x0000000C	[  7] literal string: BackLightCC
+0x00010D08	0x0000000B	[  7] literal string: CPMSHelper
+0x00010D13	0x0000001B	[  7] literal string: highPerformanceModeEnabled
+0x00010D2E	0x00000017	[  7] literal string: forceFastChargeEnabled
+0x00010D45	0x00000018	[  7] literal string: killThermalStopCharging
+0x00010D5D	0x0000000D	[  7] literal string: lowPowerApps
+0x00010D6A	0x0000000E	[  7] literal string: hipLockedMode
+0x00010D78	0x00000020	[  7] literal string: refreshThermalProtectionEnabled
+0x00010D98	0x00000027	[  7] literal string: /var/mobile/Containers/Shared/AppGroup
+0x00010DBF	0x00000009	[  7] literal string: .jbroot-
+0x00010DC8	0x00000008	[  7] literal string: /var/jb
+0x00010DD0	0x0000003D	[  7] literal string: var/mobile/Library/Preferences/com.huayuarc.cputhermal.plist
+0x00010E0D	0x0000001F	[  7] literal string: var/mobile/Library/Preferences
+0x00010E2C	0x0000001E	[  7] literal string: com.huayuarc.cputhermal.plist
+0x00010E4A	0x00000032	[  7] literal string: Library/Preferences/com.huayuarc.cputhermal.plist
+0x00010E7C	0x0000003E	[  7] literal string: /var/mobile/Library/Preferences/com.huayuarc.cputhermal.plist
+0x00010EBA	0x00000025	[  7] literal string: /Containers/Shared/AppGroup/.jbroot-
+0x00010EDF	0x0000003A	[  7] literal string: Library/MobileSubstrate/DynamicLibraries/CPUthermal.dylib
+0x00010F19	0x00000018	[  7] literal string: Library/MobileSubstrate
+0x00010F31	0x00000008	[  7] literal string: usr/lib
+0x00010F39	0x00000012	[  7] literal string: blockThermalPopup
+0x00010F4B	0x0000000A	[  7] literal string: powerMode
+0x00010F55	0x0000000F	[  7] literal string: thermalRunMode
+0x00010F64	0x00000007	[  7] literal string: (null)
+0x00010F6B	0x00000018	[  7] literal string: com.huayuarc.cputhermal
+0x00010F83	0x00000008	[  7] literal string: runtime
+0x00010F8B	0x0000000D	[  7] literal string: txPowerLimit
+0x00010F98	0x00000013	[  7] literal string: transmitPowerLimit
+0x00010FAB	0x0000000E	[  7] literal string: maxThroughput
+0x00010FB9	0x0000000D	[  7] literal string: rateLimiting
+0x00010FC6	0x00000017	[  7] literal string: thermalThrottleEnabled
+0x00010FDD	0x00000010	[  7] literal string: antennaThrottle
+0x00010FED	0x00000010	[  7] literal string: thermalPowerCap
+0x00010FFD	0x00000010	[  7] literal string: radioPowerLimit
+0x0001100D	0x00000012	[  7] literal string: modemThermalLimit
+0x0001101F	0x00000013	[  7] literal string: basebandPowerLimit
+0x00011032	0x0000000A	[  7] literal string: blnitscap
+0x0001103C	0x00000010	[  7] literal string: brightness-nits
+0x0001104C	0x00000017	[  7] literal string: iomfb_brightness_limit
+0x00011063	0x0000000F	[  7] literal string: max-brightness
+0x00011072	0x00000011	[  7] literal string: brightness-limit
+0x00011083	0x00000011	[  7] literal string: brightness_limit
+0x00011094	0x0000000E	[  7] literal string: maxbrightness
+0x000110A2	0x0000000E	[  7] literal string: brightnesscap
+0x000110B0	0x00000008	[  7] literal string: thermal
+0x000110B8	0x0000000B	[  7] literal string: mitigation
+0x000110C3	0x0000000C	[  7] literal string: temperature
+0x000110CF	0x00000006	[  7] literal string: limit
+0x000110D5	0x00000008	[  7] literal string: ceiling
+0x000110DD	0x00000008	[  7] literal string: maximum
+0x000110E5	0x00000005	[  7] literal string: max-
+0x000110EA	0x00000004	[  7] literal string: cap
+0x000110EE	0x0000000B	[  7] literal string: brightness
+0x000110F9	0x0000000A	[  7] literal string: luminance
+0x00011103	0x00000005	[  7] literal string: nits
+0x00011108	0x00000006	[  7] literal string: iomfb
+0x0001110E	0x0000000A	[  7] literal string: backlight
+0x00011118	0x00000008	[  7] literal string: display
+0x00011120	0x00000005	[  7] literal string: idle
+0x00011125	0x00000009	[  7] literal string: autolock
+0x0001112E	0x0000000A	[  7] literal string: lockstate
+0x00011138	0x00000006	[  7] literal string: sleep
+0x0001113E	0x00000006	[  7] literal string: blank
+0x00011144	0x0000000A	[  7] literal string: screenoff
+0x0001114E	0x0000000B	[  7] literal string: screen-off
+0x00011159	0x0000000B	[  7] literal string: powerstate
+0x00011164	0x0000000C	[  7] literal string: power-state
+0x00011170	0x0000000D	[  7] literal string: displaystate
+0x0001117D	0x0000000C	[  7] literal string: screenstate
+0x00011189	0x00000005	[  7] literal string: wake
+0x0001118E	0x0000000A	[  7] literal string: proximity
+0x00011198	0x0000000F	[  7] literal string: backlightpower
+0x000111A7	0x00000027	[  7] literal string: com.apple.springboard.hasBlankedScreen
+0x000111CE	0x0000004A	[  7] literal string: /System/Library/PrivateFrameworks/CoreBrightness.framework/CoreBrightness
+0x00011218	0x0000004A	[  7] literal string: /System/Library/PrivateFrameworks/corebrightness.framework/corebrightness
+0x00011262	0x00000017	[  7] literal string: BrightnessSystemClient
+0x00011279	0x00000014	[  7] literal string: copyPropertyForKey:
+0x0001128D	0x00000006	[  7] literal string: floor
+0x00011293	0x00000009	[  7] literal string: throttle
+0x0001129C	0x00000009	[  7] literal string: lowpower
+0x000112A5	0x0000000A	[  7] literal string: low-power
+0x000112AF	0x00000004	[  7] literal string: lpm
+0x000112B3	0x00000004	[  7] literal string: cpu
+0x000112B7	0x00000005	[  7] literal string: core
+0x000112BC	0x00000004	[  7] literal string: ppm
+0x000112C0	0x0000000A	[  7] literal string: processor
+0x000112CA	0x00000004	[  7] literal string: gpu
+0x000112CE	0x00000008	[  7] literal string: package
+0x000112D6	0x0000000A	[  7] literal string: component
+0x000112E0	0x00000005	[  7] literal string: freq
+0x000112E5	0x0000000A	[  7] literal string: frequency
+0x000112EF	0x00000007	[  7] literal string: target
+0x000112F6	0x00000008	[  7] literal string: minimum
+0x000112FE	0x00000006	[  7] literal string: speed
+0x00011304	0x00000006	[  7] literal string: power
+0x0001130A	0x00000006	[  7] literal string: level
+0x00011310	0x00000006	[  7] literal string: state
+0x00011316	0x0000000F	[  7] literal string: ^{__CFString=}
+0x00011325	0x0000000C	[  7] literal string: CPUMaxPower
+0x00011331	0x00000005	[  7] literal string: iIqQ
+0x00011336	0x00000008	[  7] literal string: rnNoORV
+0x0001133E	0x0000000A	[  7] literal string: AppleCLPC
+0x00011348	0x00000016	[  7] literal string: `pkg-low-power-target
+0x0001135E	0x0000001C	[  7] literal string: `pkg-avg-therm-power-target
+0x0001137A	0x0000001F	[  7] literal string: com.huayuarc.cputhermal.engine
+0x00011399	0x00000028	[  7] literal string: com.huayuarc.cputhermal/settingsChanged
+0x000113C1	0x00000026	[  7] literal string: com.huayuarc.cputhermal.thermal-reset
+0x000113E7	0x00000009	[  7] literal string: v12@?0i8
+0x000113F0	0x00000025	[  7] literal string: com.apple.system.thermalnotification
+0x00011415	0x00000019	[  7] literal string: thermalLevelNotification
+0x0001142E	0x00000002	[  7] literal string: ?
+0x00011430	0x0000000A	[  7] literal string: IOService
+0x0001143A	0x00000015	[  7] literal string: DisplayBrightnessMax
+0x0001144F	0x0000000E	[  7] literal string: BrightnessMax
+0x0001145D	0x0000000A	[  7] literal string: SliderMax
+0x00011467	0x0000000E	[  7] literal string: MaxBrightness
+0x00011475	0x00000012	[  7] literal string: BrightnessMaxNits
+0x00011487	0x00000012	[  7] literal string: DisplayBrightness
+0x00011499	0x00000017	[  7] literal string: DisplayBrightnessLimit
+0x000114B0	0x00000010	[  7] literal string: BrightnessLimit
+0x000114C0	0x00000017	[  7] literal string: IOMFB_brightness_limit
+0x000114D7	0x00000015	[  7] literal string: IOMFB_max_brightness
+0x000114EC	0x00000015	[  7] literal string: IOMFB_brightness_max
+0x00011501	0x0000000F	[  7] literal string: brightness-max
+0x00011510	0x0000000F	[  7] literal string: brightness-cap
+0x0001151F	0x0000000E	[  7] literal string: BrightnessCap
+0x0001152D	0x0000000A	[  7] literal string: BLNitsCap
+0x00011537	0x00000020	[  7] literal string: com.apple.springboard.lockstate
+0x00011557	0x00000008	[  7] literal string: nominal
+0x0001155F	0x0000000B	[  7] literal string: AppleCLCD2
+0x0001156A	0x0000000A	[  7] literal string: AppleCLCD
+0x00011574	0x00000014	[  7] literal string: BacklightBrightness
+0x00011588	0x0000000F	[  7] literal string: BacklightPower
+0x00011597	0x00000013	[  7] literal string: expectsCPMSSupport
+0x000115AA	0x00000010	[  7] literal string: maxThermalPower
+0x000115BA	0x00000010	[  7] literal string: minThermalPower
+0x000115CA	0x00000020	[  7] literal string: needsPushingTSFDtoDisplayDriver
+0x000115EA	0x0000001C	[  7] literal string: displayBrightnessMitigation
+0x00011606	0x00000012	[  7] literal string: displayMitigation
+0x00011618	0x00000014	[  7] literal string: eventDimmingEnabled
+0x0001162C	0x00000015	[  7] literal string: needsContextualClamp
+0x00011641	0x00000022	[  7] literal string: shouldEnforceLightThermalPressure
+0x00011663	0x0000001D	[  7] literal string: shouldEnforceThermalPressure
+0x00011680	0x0000001A	[  7] literal string: thermalPressureMitigation
+0x0001169A	0x00000016	[  7] literal string: performanceMitigation
+0x000116B0	0x00000002	[  7] literal string: 0
+0x000116B2	0x0000001A	[  7] literal string: backlightComponentControl
+0x000116CC	0x00000010	[  7] literal string: serviceProperty
+0x000116DC	0x00000004	[  7] literal string: die
+0x000116E0	0x00000005	[  7] literal string: skin
+0x000116E5	0x00000009	[  7] literal string: pressure
+0x000116EE	0x00000005	[  7] literal string: cpms
+0x000116F3	0x0000000A	[  7] literal string: hippocket
+0x000116FD	0x00000007	[  7] literal string: pocket
+0x00011704	0x0000000A	[  7] literal string: powerzone
+0x0001170E	0x00000008	[  7] literal string: p-state
+0x00011716	0x00000007	[  7] literal string: pstate
+0x0001171D	0x00000004	[  7] literal string: max
+0x00011721	0x00000005	[  7] literal string: weak
+0x00011726	0x0000001F	[  7] literal string: /System/Library/ThermalMonitor
+0x00011745	0x0000000E	[  7] literal string: brightnessKey
+0x00011753	0x00000009	[  7] literal string: AppleSPU
+0x0001175C	0x00000012	[  7] literal string: AppleSPU.original
+0x0001176E	0x00000011	[  7] literal string: AppleARMPlatform
+0x0001177F	0x00000004	[  7] literal string: pmu
+0x00011783	0x0000000A	[  7] literal string: ApplePMGR
+0x0001178D	0x00000009	[  7] literal string: AppleGPU
+0x00011796	0x0000000A	[  7] literal string: AGXDriver
+0x000117A0	0x00000013	[  7] literal string: ANECompilerService
+0x000117B3	0x00000009	[  7] literal string: AppleANE
+0x000117BC	0x00000011	[  7] literal string: AppleM2ScalerCSC
+0x000117CD	0x0000000A	[  7] literal string: IOSurface
+0x000117D7	0x00000008	[  0] literal string: allKeys
+0x000117DF	0x00000017	[  7] literal string: actionComponentControl
+0x000117F6	0x00000010	[  0] literal string: containsObject:
+0x00011806	0x00000027	[  7] literal string: addToCPMSMitigationArray:forComponent:
+0x0001182D	0x00000020	[  7] literal string: getPotentialForcedThermalLevel:
+0x0001184D	0x0000000B	[  0] literal string: allObjects
+0x00011858	0x00000010	[  0] literal string: lowercaseString
+0x00011868	0x00000006	[  0] literal string: array
+0x0001186E	0x00000010	[  0] literal string: numberWithBool:
+0x0001187E	0x00000018	[  0] literal string: arrayWithObjects:count:
+0x00011896	0x00000020	[  7] literal string: readReleaseRateForAllComponents
+0x000118B6	0x0000000A	[  0] literal string: boolValue
+0x000118C0	0x00000020	[  7] literal string: setComponentThermalStatusLevel:
+0x000118E0	0x00000009	[  0] literal string: compare:
+0x000118E9	0x00000020	[  0] literal string: stringByAppendingPathComponent:
+0x00011909	0x00000021	[  0] literal string: contentsOfDirectoryAtPath:error:
+0x0001192A	0x0000000B	[  0] literal string: UTF8String
+0x00011935	0x00000020	[  7] literal string: calculateControlEffort:trigger:
+0x00011955	0x0000000B	[  0] literal string: addObject:
+0x00011960	0x00000010	[  0] literal string: containsString:
+0x00011970	0x00000033	[  7] literal string: addToCPMSMitigationArray:withDetails:forComponent:
+0x000119A3	0x00000020	[  7] literal string: handleTemperatureEvent:service:
+0x000119C3	0x0000000A	[  0] literal string: allValues
+0x000119CD	0x00000010	[  7] literal string: maxLoadingIndex
+0x000119DD	0x00000013	[  0] literal string: arrayWithCapacity:
+0x000119F0	0x00000010	[  7] literal string: powerSaveActive
+0x00011A00	0x0000001E	[  0] literal string: attributesOfItemAtPath:error:
+0x00011A1E	0x00000020	[  7] literal string: send2DGridTempsToDisplayDriver:
+0x00011A3E	0x00000018	[  0] literal string: caseInsensitiveCompare:
+0x00011A56	0x00000020	[  7] literal string: setMaxGraphicsDrivePowerTarget:
+0x00011A76	0x0000001C	[  7] literal string: componentThermalStatusLevel
+0x00011A92	0x00000020	[  0] literal string: stringByResolvingSymlinksInPath
+0x00011AB2	0x00000005	[  0] literal string: copy
+0x00011AB7	0x00000006	[  0] literal string: count
+0x00011ABD	0x0000002B	[  0] literal string: countByEnumeratingWithState:objects:count:
+0x00011AE8	0x00000044	[  0] literal string: createDirectoryAtPath:withIntermediateDirectories:attributes:error:
+0x00011B2C	0x0000000F	[  0] literal string: defaultManager
+0x00011B3B	0x0000000C	[  0] literal string: description
+0x00011B47	0x00000027	[  0] literal string: destinationOfSymbolicLinkAtPath:error:
+0x00011B6E	0x0000001E	[  0] literal string: dictionaryWithContentsOfFile:
+0x00011B8C	0x0000000C	[  0] literal string: distantPast
+0x00011B98	0x0000000C	[  0] literal string: doubleValue
+0x00011BA4	0x00000023	[  7] literal string: emitThermalMitigationNotifications
+0x00011BC7	0x0000001E	[  7] literal string: emitThermalTrendNotifications
+0x00011BE5	0x00000024	[  7] literal string: enableSendingMaxTempToDisplayDriver
+0x00011C09	0x00000015	[  7] literal string: evaluateDecisionTree
+0x00011C1E	0x00000021	[  7] literal string: evaluteMitigationMaxLoadingIndex
+0x00011C3F	0x00000012	[  0] literal string: fileExistsAtPath:
+0x00011C51	0x0000001E	[  0] literal string: fileExistsAtPath:isDirectory:
+0x00011C6F	0x00000019	[  0] literal string: fileSystemRepresentation
+0x00011C88	0x0000000C	[  0] literal string: firstObject
+0x00011C94	0x00000015	[  7] literal string: getConfigurationFor:
+0x00011CA9	0x0000001D	[  7] literal string: getCurrentMaxLIForComponent:
+0x00011CC6	0x00000027	[  7] literal string: getPotentialForcedThermalPressureLevel
+0x00011CED	0x0000001C	[  7] literal string: getReleaseRateForComponent:
+0x00011D09	0x00000019	[  7] literal string: handleMCSThermalPressure
+0x00011D22	0x0000000B	[  0] literal string: hasPrefix:
+0x00011D2D	0x0000000B	[  0] literal string: hasSuffix:
+0x00011D38	0x0000001F	[  7] literal string: hintComponentControlTakeAction
+0x00011D57	0x0000003B	[  7] literal string: initForFastLoop:noDisplay:powerSaveParams:powerZoneParams:
+0x00011D92	0x0000000D	[  7] literal string: initProduct:
+0x00011D9F	0x00000009	[  0] literal string: intValue
+0x00011DA8	0x00000018	[  7] literal string: isCPMSMitigationEnabled
+0x00011DC0	0x00000015	[  0] literal string: isEqualToDictionary:
+0x00011DD5	0x00000011	[  0] literal string: isEqualToString:
+0x00011DE6	0x00000027	[  7] literal string: isSendingMaxTempToDisplayDriverEnabled
+0x00011E0D	0x00000007	[  0] literal string: length
+0x00011E14	0x00000011	[  7] literal string: maxControlEffort
+0x00011E25	0x00000013	[  7] literal string: maxLIForComponent:
+0x00011E38	0x00000019	[  7] literal string: mitigationsFullyReleased
+0x00011E51	0x0000000C	[  0] literal string: mutableCopy
+0x00011E5D	0x00000012	[  0] literal string: numberWithDouble:
+0x00011E6F	0x0000000F	[  0] literal string: numberWithInt:
+0x00011E7E	0x00000014	[  0] literal string: numberWithLongLong:
+0x00011E92	0x0000000E	[  0] literal string: objectForKey:
+0x00011EA0	0x00000019	[  0] literal string: objectForKeyedSubscript:
+0x00011EB9	0x00000026	[  7] literal string: probeAllSupervisorControlLoadingIndex
+0x00011EDF	0x00000025	[  7] literal string: publishDetailedMitigationArrayToCPMS
+0x00011F04	0x00000022	[  0] literal string: putDeviceInThermalSimulationMode:
+0x00011F26	0x00000026	[  7] literal string: releaseMaxLIForComponent:releaseRate:
+0x00011F4C	0x00000018	[  0] literal string: removeItemAtPath:error:
+0x00011F64	0x00000014	[  0] literal string: removeObjectForKey:
+0x00011F78	0x0000001C	[  7] literal string: sendMaxTempToDisplayDriver:
+0x00011F94	0x00000018	[  7] literal string: setBrightnessKey:value:
+0x00011FAC	0x00000018	[  7] literal string: setCPMSMitigationState:
+0x00011FC4	0x0000001B	[  7] literal string: setCPMSMitigationsEnabled:
+0x00011FDF	0x0000000D	[  7] literal string: setCPULevel:
+0x00011FEC	0x00000016	[  7] literal string: setCPULowPowerTarget:
+0x00012002	0x00000027	[  7] literal string: setCPUPowerCeiling:forDVD1Contributor:
+0x00012029	0x00000027	[  7] literal string: setCPUPowerCeiling:fromDecisionSource:
+0x00012050	0x00000025	[  7] literal string: setCPUPowerFloor:fromDecisionSource:
+0x00012075	0x00000017	[  7] literal string: setCPUPowerZoneTarget:
+0x0001208C	0x0000000E	[  7] literal string: setDVD1Level:
+0x0001209A	0x00000036	[  7] literal string: setDieTempControllerProperty:level:scaleToFixedPoint:
+0x000120D0	0x00000027	[  7] literal string: setGPUPowerCeiling:fromDecisionSource:
+0x000120F7	0x00000025	[  7] literal string: setGPUPowerFloor:fromDecisionSource:
+0x0001211C	0x00000017	[  7] literal string: setGPUPowerZoneTarget:
+0x00012133	0x0000001C	[  7] literal string: setIsCPMSMitigationEnabled:
+0x0001214F	0x00000030	[  7] literal string: setMaxCPUPowerTarget:useLegacyPath:setProperty:
+0x0001217F	0x00000011	[  7] literal string: setMaxLICeiling:
+0x00012190	0x00000015	[  7] literal string: setMaxLICeilingSoft:
+0x000121A5	0x00000014	[  7] literal string: setMaxLoadingIndex:
+0x000121B9	0x00000021	[  7] literal string: setMaxLoadingIndex:releaseIndex:
+0x000121DA	0x00000014	[  7] literal string: setMaxPackagePower:
+0x000121EE	0x00000012	[  0] literal string: setObject:forKey:
+0x00012200	0x0000001D	[  0] literal string: setObject:forKeyedSubscript:
+0x0001221D	0x00000019	[  7] literal string: setPackageLowPowerTarget
+0x00012236	0x00000029	[  7] literal string: setPackagePowerBudgetDirect:withDetails:
+0x0001225F	0x0000002B	[  7] literal string: setPackagePowerCeiling:fromDecisionSource:
+0x0001228A	0x00000029	[  7] literal string: setPackagePowerFloor:fromDecisionSource:
+0x000122B3	0x00000013	[  7] literal string: setPowerSaveToken:
+0x000122C6	0x0000000D	[  7] literal string: setSGXLevel:
+0x000122D3	0x00000030	[  7] literal string: setServiceProperty:key:value:scaleToFixedPoint:
+0x00012303	0x00000025	[  7] literal string: setThermalPressureLevelNotification:
+0x00012328	0x00000011	[  7] literal string: setThermalState:
+0x00012339	0x00000014	[  7] literal string: shouldDoCPMSActions
+0x0001234D	0x00000022	[  7] literal string: shouldEnforceLightThermalPressure
+0x0001236F	0x00000025	[  7] literal string: shouldForceThermalLevelForThreshold:
+0x00012394	0x0000001A	[  7] literal string: shouldSuppressMitigations
+0x000123AE	0x0000001D	[  7] literal string: simulateLightThermalPressure
+0x000123CB	0x00000022	[  0] literal string: stringByDeletingLastPathComponent
+0x000123ED	0x00000016	[  0] literal string: stringWithUTF8String:
+0x00012403	0x00000015	[  7] literal string: thermalPressureLevel
+0x00012418	0x0000000D	[  7] literal string: thermalState
+0x00012425	0x0000000E	[  7] literal string: tryTakeAction
+0x00012433	0x00000016	[  7] literal string: updateAllThermalLoad:
+0x00012449	0x0000000A	[  7] literal string: updateCPU
+0x00012453	0x00000016	[  7] literal string: updateContextualClamp
+0x00012469	0x00000015	[  7] literal string: updateDisplayDriver:
+0x0001247E	0x0000000A	[  7] literal string: updateGPU
+0x00012488	0x0000000E	[  7] literal string: updatePackage
+0x00012496	0x00000017	[  7] literal string: updatePowerParameters:
+0x000124AD	0x00000019	[  7] literal string: updatePowerzoneTelemetry
+0x000124C6	0x00000025	[  7] literal string: updateThermalMitigationNotification:
+0x000124EB	0x0000001B	[  7] literal string: updateThermalNotification:
+0x00012506	0x00000043	[  7] literal string: updateThermalPressureLevelNotification:shouldForceThermalPressure:
+0x00012549	0x00000030	[  7] literal string: updatetimeToMitigateNotification:AndReasonCode:
+0x00012579	0x00000015	[  0] literal string: weakObjectsHashTable
+0x0001258E	0x00000018	[  0] literal string: writeToFile:atomically:
+0x000125A6	0x00000001	[  7] literal string: 
+0x000125A8	0x000002C0	[  0] compact unwind info
+0x00014000	0x00000040	[  7] literal string: ApelinLoaded %{public}s CPUthermal isolation.49 mode=%{public}s
+0x00014040	0x00000033	[  7] literal string: isolation.49 prefs mode=%{public}s path=%{public}s
+0x00014073	0x0000001C	[  7] literal string: service missing: %{public}s
+0x0001408F	0x00000056	[  7] literal string: hardware set service=%{public}s key=%{public}@ value=%d kr=%d readback=%d readable=%d
+0x000140E5	0x0000002D	[  7] literal string: fast dim repair reason=%{public}s raised=%lu
+0x00014112	0x00000024	[  7] literal string: backlight limits restored count=%lu
+0x00014136	0x00000035	[  7] literal string: service backlight cap raised key=%{public}s %d -> %d
+0x0001416B	0x0000002D	[  7] literal string: backlight cap raised key=%{public}s %d -> %d
+0x00018000	0x00000008	[  1] ___objc_personality_v0.auth_got
+0x00018008	0x00000008	[  1] _class_getInstanceMethod.auth_got
+0x00018010	0x00000008	[  1] _method_getArgumentType.auth_got
+0x00018018	0x00000008	[  1] _method_getNumberOfArguments.auth_got
+0x00018020	0x00000008	[  1] _method_getReturnType.auth_got
+0x00018028	0x00000008	[  1] _method_getTypeEncoding.auth_got
+0x00018030	0x00000008	[  1] _objc_alloc_init.auth_got
+0x00018038	0x00000008	[  1] _objc_autoreleasePoolPop.auth_got
+0x00018040	0x00000008	[  1] _objc_autoreleasePoolPush.auth_got
+0x00018048	0x00000008	[  1] _objc_autoreleaseReturnValue.auth_got
+0x00018050	0x00000008	[  1] _objc_begin_catch.auth_got
+0x00018058	0x00000008	[  1] _objc_end_catch.auth_got
+0x00018060	0x00000008	[  1] _objc_enumerationMutation.auth_got
+0x00018068	0x00000008	[  1] _objc_exception_rethrow.auth_got
+0x00018070	0x00000008	[  1] _objc_getClass.auth_got
+0x00018078	0x00000008	[  1] _objc_msgSend.auth_got
+0x00018080	0x00000008	[  1] _objc_msgSend.auth_got
+0x00018088	0x00000008	[  1] _objc_opt_class.auth_got
+0x00018090	0x00000008	[  1] _objc_opt_isKindOfClass.auth_got
+0x00018098	0x00000008	[  1] _objc_opt_respondsToSelector.auth_got
+0x000180A0	0x00000008	[  1] _objc_release.auth_got
+0x000180A8	0x00000008	[  1] _objc_retain.auth_got
+0x000180B0	0x00000008	[  1] _objc_retainAutorelease.auth_got
+0x000180B8	0x00000008	[  1] _objc_retainAutoreleasedReturnValue.auth_got
+0x000180C0	0x00000008	[  1] _objc_terminate.auth_got
+0x000180C8	0x00000008	[  1] _object_getClass.auth_got
+0x000180D0	0x00000008	[  2] _NSSelectorFromString.auth_got
+0x000180D8	0x00000008	[  3] _CFAbsoluteTimeGetCurrent.auth_got
+0x000180E0	0x00000008	[  3] _CFDictionaryGetCount.auth_got
+0x000180E8	0x00000008	[  3] _CFDictionaryGetTypeID.auth_got
+0x000180F0	0x00000008	[  3] _CFGetTypeID.auth_got
+0x000180F8	0x00000008	[  3] _CFNotificationCenterAddObserver.auth_got
+0x00018100	0x00000008	[  3] _CFNotificationCenterGetDarwinNotifyCenter.auth_got
+0x00018108	0x00000008	[  3] _CFNumberCreate.auth_got
+0x00018110	0x00000008	[  3] _CFNumberGetTypeID.auth_got
+0x00018118	0x00000008	[  3] _CFNumberGetValue.auth_got
+0x00018120	0x00000008	[  3] _CFRelease.auth_got
+0x00018128	0x00000008	[  3] _CFStringCreateWithCString.auth_got
+0x00018130	0x00000008	[  3] _CFStringGetTypeID.auth_got
+0x00018138	0x00000008	[  5] _IOIteratorNext.auth_got
+0x00018140	0x00000008	[  5] _IOObjectRelease.auth_got
+0x00018148	0x00000008	[  5] _IORegistryCreateIterator.auth_got
+0x00018150	0x00000008	[  5] _IORegistryEntryCreateCFProperty.auth_got
+0x00018158	0x00000008	[  5] _IORegistryEntryGetName.auth_got
+0x00018160	0x00000008	[  5] _IORegistryEntrySetCFProperty.auth_got
+0x00018168	0x00000008	[  5] _IOServiceGetMatchingService.auth_got
+0x00018170	0x00000008	[  5] _IOServiceMatching.auth_got
+0x00018178	0x00000008	[ 17] __Unwind_Resume.auth_got
+0x00018180	0x00000008	[ 12] ___stack_chk_fail.auth_got
+0x00018188	0x00000008	[ 16] __os_log_error_impl.auth_got
+0x00018190	0x00000008	[ 16] __os_log_impl.auth_got
+0x00018198	0x00000008	[ 13] _chmod.auth_got
+0x000181A0	0x00000008	[ 13] _chown.auth_got
+0x000181A8	0x00000008	[  9] _dispatch_after.auth_got
+0x000181B0	0x00000008	[  9] _dispatch_async.auth_got
+0x000181B8	0x00000008	[  9] _dispatch_get_global_queue.auth_got
+0x000181C0	0x00000008	[  9] _dispatch_once.auth_got
+0x000181C8	0x00000008	[  9] _dispatch_queue_create.auth_got
+0x000181D0	0x00000008	[  9] _dispatch_time.auth_got
+0x000181D8	0x00000008	[ 10] _dlopen.auth_got
+0x000181E0	0x00000008	[ 10] _dlsym.auth_got
+0x000181E8	0x00000008	[ 12] _memchr.auth_got
+0x000181F0	0x00000008	[ 14] _notify_cancel.auth_got
+0x000181F8	0x00000008	[ 14] _notify_get_state.auth_got
+0x00018200	0x00000008	[ 14] _notify_post.auth_got
+0x00018208	0x00000008	[ 14] _notify_register_check.auth_got
+0x00018210	0x00000008	[ 14] _notify_register_dispatch.auth_got
+0x00018218	0x00000008	[ 14] _notify_set_state.auth_got
+0x00018220	0x00000008	[ 16] _os_log_create.auth_got
+0x00018228	0x00000008	[ 16] _os_log_type_enabled.auth_got
+0x00018230	0x00000008	[ 15] _os_unfair_lock_lock.auth_got
+0x00018238	0x00000008	[ 15] _os_unfair_lock_unlock.auth_got
+0x00018240	0x00000008	[ 13] _stat.auth_got
+0x00018248	0x00000008	[ 12] _strcmp.auth_got
+0x00018250	0x00000008	[ 12] _strlen.auth_got
+0x00018258	0x00000008	[ 12] _strstr.auth_got
+0x00018260	0x00000008	[ 18] _MSHookFunction.auth_got
+0x00018268	0x00000008	[ 18] _MSHookMessageEx.auth_got
+0x00018270	0x00000008	[  2] _NSFileModificationDate.got
+0x00018278	0x00000008	[  3] _OBJC_EHTYPE_$_NSException.got
+0x00018280	0x00000008	[  3] _kCFAllocatorDefault.got
+0x00018288	0x00000008	[  5] _IOConnectCallMethod.got
+0x00018290	0x00000008	[  5] _IOConnectCallStructMethod.got
+0x00018298	0x00000008	[  5] _IORegistryEntrySetCFProperties.got
+0x000182A0	0x00000008	[  5] _IORegistryEntrySetCFProperty.got
+0x000182A8	0x00000008	[  5] _IOServiceClose.got
+0x000182B0	0x00000008	[  5] _IOServiceOpen.got
+0x000182B8	0x00000008	[ 11] __NSConcreteStackBlock.got
+0x000182C0	0x00000008	[ 12] ___stack_chk_guard.got
+0x000182C8	0x00000008	[ 12] _kOSThermalNotificationPressureLevelName.got
+0x000182D0	0x00000020	[  7] ___block_descriptor_32_e5_v8?0l
+0x000182F0	0x00000020	[  7] ___block_literal_global
+0x00018310	0x00000020	[  7] ___block_literal_global.217
+0x00018330	0x00000058	[  7] _networkThrottleKeys
+0x00018388	0x00000020	[  7] ___block_literal_global.270
+0x000183A8	0x00000020	[  7] ___block_literal_global.299
+0x000183C8	0x00000020	[  7] ___block_literal_global.303
+0x000183E8	0x00000020	[  7] ___block_literal_global.316
+0x00018408	0x00000020	[  7] ___block_descriptor_36_e5_v8?0l
+0x00018428	0x00000020	[  7] ___block_literal_global.318
+0x00018448	0x00000020	[  7] ___block_literal_global.320
+0x00018468	0x00000020	[  7] ___block_descriptor_32_e8_v12?0i8l
+0x00018488	0x00000020	[  7] ___block_literal_global.326
+0x000184A8	0x00000020	[  7] ___block_literal_global.329
+0x000184C8	0x00000078	[  7] _kCPUthermalBacklightLimitKeys
+0x00018540	0x00000018	[  7] l___const.CPUthermalRememberCoreBrightnessMaximum.paths
+0x00018558	0x00000020	[  7] ___block_literal_global.369
+0x00018578	0x00000020	[  7] ___block_literal_global.371
+0x00018598	0x00000020	[  7] ___block_literal_global.378
+0x000185B8	0x00000018	[  7] _CPUthermalFastCapTick.kFastKeys
+0x000185D0	0x00000020	[  7] ___block_literal_global.382
+0x000185F0	0x00000020	[  7] ___block_literal_global.384
+0x00018610	0x00000020	[  7] ___block_literal_global.386
+0x00018630	0x00000050	[  7] l___const.CPUthermalIsDisplayMitigationKey.keys
+0x00018680	0x00000020	[  7] ___block_descriptor_33_e5_v8?0l
+0x000186A0	0x00000020	[  7] ___block_literal_global.405
+0x000186C0	0x00000030	[  7] ___block_descriptor_40_e8_32s_e5_v8?0l
+0x000186F0	0x00000060	[  7] _g_hotServices
+0x00018750	0x00000020	[  7] anon
+0x00018770	0x00000020	[  7] anon
+0x00018790	0x00000020	[  7] anon
+0x000187B0	0x00000020	[  7] anon
+0x000187D0	0x00000020	[  7] anon
+0x000187F0	0x00000020	[  7] anon
+0x00018810	0x00000020	[  7] anon
+0x00018830	0x00000020	[  7] anon
+0x00018850	0x00000020	[  7] anon
+0x00018870	0x00000020	[  7] anon
+0x00018890	0x00000020	[  7] anon
+0x000188B0	0x00000020	[  7] anon
+0x000188D0	0x00000020	[  7] anon
+0x000188F0	0x00000020	[  7] anon
+0x00018910	0x00000020	[  7] anon
+0x00018930	0x00000020	[  7] anon
+0x00018950	0x00000020	[  7] anon
+0x00018970	0x00000020	[  7] anon
+0x00018990	0x00000020	[  7] anon
+0x000189B0	0x00000020	[  7] anon
+0x000189D0	0x00000020	[  7] anon
+0x000189F0	0x00000020	[  7] anon
+0x00018A10	0x00000020	[  7] anon
+0x00018A30	0x00000020	[  7] anon
+0x00018A50	0x00000020	[  7] anon
+0x00018A70	0x00000020	[  7] anon
+0x00018A90	0x00000008	[  0] anon
+0x00018A98	0x00000040	[  7] anon
+0x00018AD8	0x00000068	[  7] anon
+0x00018B40	0x00000018	[  7] anon
+0x00018B58	0x00000018	[  7] anon
+0x0001C000	0x00000008	[  7] anon
+0x0001C008	0x00000008	[  7] anon
+0x0001C010	0x00000008	[  7] anon
+0x0001C018	0x00000008	[  7] anon
+0x0001C020	0x00000008	[  7] anon
+0x0001C028	0x00000008	[  7] anon
+0x0001C030	0x00000008	[  7] anon
+0x0001C038	0x00000008	[  7] anon
+0x0001C040	0x00000008	[  7] anon
+0x0001C048	0x00000008	[  7] anon
+0x0001C050	0x00000008	[  7] anon
+0x0001C058	0x00000008	[  7] anon
+0x0001C060	0x00000008	[  7] anon
+0x0001C068	0x00000008	[  7] anon
+0x0001C070	0x00000008	[  7] anon
+0x0001C078	0x00000008	[  7] anon
+0x0001C080	0x00000008	[  7] anon
+0x0001C088	0x00000008	[  7] anon
+0x0001C090	0x00000008	[  7] anon
+0x0001C098	0x00000008	[  7] anon
+0x0001C0A0	0x00000008	[  7] anon
+0x0001C0A8	0x00000008	[  7] anon
+0x0001C0B0	0x00000008	[  7] anon
+0x0001C0B8	0x00000008	[  7] anon
+0x0001C0C0	0x00000008	[  7] anon
+0x0001C0C8	0x00000008	[  7] anon
+0x0001C0D0	0x00000008	[  7] anon
+0x0001C0D8	0x00000008	[  7] anon
+0x0001C0E0	0x00000008	[  7] anon
+0x0001C0E8	0x00000008	[  7] anon
+0x0001C0F0	0x00000008	[  7] anon
+0x0001C0F8	0x00000008	[  7] anon
+0x0001C100	0x00000008	[  7] anon
+0x0001C108	0x00000008	[  7] anon
+0x0001C110	0x00000008	[  7] anon
+0x0001C118	0x00000008	[  7] anon
+0x0001C120	0x00000008	[  7] anon
+0x0001C128	0x00000008	[  7] anon
+0x0001C130	0x00000008	[  7] anon
+0x0001C138	0x00000008	[  7] anon
+0x0001C140	0x00000008	[  7] anon
+0x0001C148	0x00000008	[  7] anon
+0x0001C150	0x00000008	[  7] anon
+0x0001C158	0x00000008	[  7] anon
+0x0001C160	0x00000008	[  7] anon
+0x0001C168	0x00000008	[  7] anon
+0x0001C170	0x00000008	[  7] anon
+0x0001C178	0x00000008	[  7] anon
+0x0001C180	0x00000008	[  7] anon
+0x0001C188	0x00000008	[  7] anon
+0x0001C190	0x00000008	[  7] anon
+0x0001C198	0x00000008	[  7] anon
+0x0001C1A0	0x00000008	[  7] anon
+0x0001C1A8	0x00000008	[  7] anon
+0x0001C1B0	0x00000008	[  7] anon
+0x0001C1B8	0x00000008	[  7] anon
+0x0001C1C0	0x00000008	[  7] anon
+0x0001C1C8	0x00000008	[  7] anon
+0x0001C1D0	0x00000008	[  7] anon
+0x0001C1D8	0x00000008	[  7] anon
+0x0001C1E0	0x00000008	[  7] anon
+0x0001C1E8	0x00000008	[  7] anon
+0x0001C1F0	0x00000008	[  7] anon
+0x0001C1F8	0x00000008	[  7] anon
+0x0001C200	0x00000008	[  7] anon
+0x0001C208	0x00000008	[  7] anon
+0x0001C210	0x00000008	[  7] anon
+0x0001C218	0x00000008	[  7] anon
+0x0001C220	0x00000008	[  7] anon
+0x0001C228	0x00000008	[  7] anon
+0x0001C230	0x00000008	[  7] anon
+0x0001C238	0x00000008	[  7] anon
+0x0001C240	0x00000008	[  7] anon
+0x0001C248	0x00000008	[  7] anon
+0x0001C250	0x00000008	[  7] anon
+0x0001C258	0x00000008	[  7] anon
+0x0001C260	0x00000008	[  7] anon
+0x0001C268	0x00000008	[  7] anon
+0x0001C270	0x00000008	[  7] anon
+0x0001C278	0x00000008	[  7] anon
+0x0001C280	0x00000008	[  7] anon
+0x0001C288	0x00000008	[  7] anon
+0x0001C290	0x00000008	[  7] anon
+0x0001C298	0x00000008	[  7] anon
+0x0001C2A0	0x00000008	[  7] anon
+0x0001C2A8	0x00000008	[  0] anon
+0x0001C2B0	0x00000008	[  0] anon
+0x0001C2B8	0x00000008	[  0] anon
+0x0001C2C0	0x00000008	[  0] anon
+0x0001C2C8	0x00000008	[  0] anon
+0x0001C2D0	0x00000008	[  0] anon
+0x0001C2D8	0x00000008	[  0] anon
+0x0001C2E0	0x00000008	[  0] anon
+0x0001C2E8	0x00000008	[  0] anon
+0x0001C2F0	0x00000008	[  0] anon
+0x0001C2F8	0x00000008	[  0] anon
+0x0001C300	0x00000008	[  0] anon
+0x0001C308	0x00000008	[  0] anon
+0x0001C310	0x00000008	[  0] anon
+0x0001C318	0x00000008	[  0] anon
+0x0001C320	0x00000008	[  0] anon
+0x0001C328	0x00000008	[  0] anon
+0x0001C330	0x00000008	[  0] anon
+0x0001C338	0x00000008	[  0] anon
+0x0001C340	0x00000008	[  0] anon
+0x0001C348	0x00000008	[  0] anon
+0x0001C350	0x00000008	[  0] anon
+0x0001C358	0x00000008	[  0] anon
+0x0001C360	0x00000008	[  0] anon
+0x0001C368	0x00000008	[  0] anon
+0x0001C370	0x00000008	[  0] anon
+0x0001C378	0x00000008	[  0] anon
+0x0001C380	0x00000008	[  0] anon
+0x0001C388	0x00000008	[  0] anon
+0x0001C390	0x00000008	[  0] anon
+0x0001C398	0x00000008	[  0] anon
+0x0001C3A0	0x00000008	[  0] anon
+0x0001C3A8	0x00000008	[  0] anon
+0x0001C3B0	0x00000008	[  0] anon
+0x0001C3B8	0x00000008	[  0] anon
+0x0001C3C0	0x00000008	[  0] anon
+0x0001C3C8	0x00000008	[  0] anon
+0x0001C3D0	0x00000008	[  0] anon
+0x0001C3D8	0x00000008	[  0] anon
+0x0001C3E0	0x00000008	[  0] anon
+0x0001C3E8	0x00000008	[  0] anon
+0x0001C3F0	0x00000008	[  0] anon
+0x0001C3F8	0x00000008	[  0] anon
+0x0001C400	0x00000008	[  0] anon
+0x0001C408	0x00000008	[  0] anon
+0x0001C410	0x00000008	[  0] anon
+0x0001C418	0x00000008	[  0] anon
+0x0001C420	0x00000008	[  0] anon
+0x0001C428	0x00000008	[  0] anon
+0x0001C430	0x00000008	[  0] anon
+0x0001C438	0x00000008	[  0] anon
+0x0001C440	0x00000008	[  0] anon
+0x0001C448	0x00000008	[  0] anon
+0x0001C450	0x00000008	[  0] anon
+0x0001C458	0x00000008	[  7] anon
+0x0001C460	0x00000008	[  7] anon
+0x0001C468	0x00000008	[  7] anon
+0x0001C470	0x00000008	[  7] anon
+0x0001C478	0x00000008	[  7] anon
+0x0001C480	0x00000008	[  7] anon
+0x0001C488	0x00000008	[  7] anon
+0x0001C490	0x00000008	[  7] anon
+0x0001C498	0x00000008	[  7] anon
+0x0001C4A0	0x00000004	[  7] _g_thermalBlockNotifPopup
+0x0001C4A4	0x00000004	[  7] _g_thermalPressureToken
+0x0001C4A8	0x00000004	[  7] _g_thermalNotificationToken
+0x0001C4AC	0x00000004	[  7] _g_lockStateToken
+0x0001C4B0	0x00000004	[  7] _g_blankedScreenToken
+0x0001C4B8	0x00000018	[  0] _g_restoringFullPower
+0x0001C4D0	0x00000018	[  0] _g_reassertingSharedBudgets
+0x0001C4E8	0x00000018	[  0] _g_reassertingLowPower
+0x0001C500	0x00000001	[  7] _g_restoringFullPower$tlv$init
+0x0001C501	0x00000001	[  7] _g_reassertingSharedBudgets$tlv$init
+0x0001C502	0x00000001	[  7] _g_reassertingLowPower$tlv$init
+0x0001C508	0x00000008	[  7] _g_commonProduct
+0x0001C510	0x00000008	[  7] _g_mitigationControllers
+0x0001C518	0x00000008	[  7] _g_thermalResetQueue
+0x0001C520	0x00000008	[  7] _g_maxBacklightBrightnessValue
+0x0001C528	0x00000008	[  7] _g_backlightCapMaximum
+0x0001C530	0x00000008	[  7] _orig_IOServiceSetProperty
+0x0001C538	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$getPotentialForcedThermalLevel$
+0x0001C540	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$getPotentialForcedThermalPressureLevel
+0x0001C548	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$initProduct$
+0x0001C550	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$tryTakeAction
+0x0001C558	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$simulateLightThermalPressure
+0x0001C560	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$updatePowerzoneTelemetry
+0x0001C568	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$setIsCPMSMitigationEnabled$
+0x0001C570	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$isCPMSMitigationEnabled
+0x0001C578	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$evaluteMitigationMaxLoadingIndex
+0x0001C580	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$probeAllSupervisorControlLoadingIndex
+0x0001C588	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$getCurrentMaxLIForComponent$
+0x0001C590	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$maxControlEffort
+0x0001C598	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$mitigationsFullyReleased
+0x0001C5A0	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$updateAllThermalLoad$
+0x0001C5A8	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$setThermalState$
+0x0001C5B0	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$thermalState
+0x0001C5B8	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$thermalPressureLevel
+0x0001C5C0	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$componentThermalStatusLevel
+0x0001C5C8	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$setComponentThermalStatusLevel$
+0x0001C5D0	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$handleMCSThermalPressure
+0x0001C5D8	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$emitThermalMitigationNotifications
+0x0001C5E0	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$emitThermalTrendNotifications
+0x0001C5E8	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$isSendingMaxTempToDisplayDriverEnabled
+0x0001C5F0	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$enableSendingMaxTempToDisplayDriver
+0x0001C5F8	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$updateDisplayDriver$
+0x0001C600	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$sendMaxTempToDisplayDriver$
+0x0001C608	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$send2DGridTempsToDisplayDriver$
+0x0001C610	0x00000008	[  7] __logos_orig$_ungrouped$CommonProduct$updateContextualClamp
+0x0001C618	0x00000008	[  7] __logos_orig$_ungrouped$HidSensors$handleTemperatureEvent$service$
+0x0001C620	0x00000008	[  7] __logos_orig$_ungrouped$ThermalManager$getConfigurationFor$
+0x0001C628	0x00000008	[  7] __logos_orig$_ungrouped$ThermalManager$hintComponentControlTakeAction
+0x0001C630	0x00000008	[  7] __logos_orig$_ungrouped$ThermalManager$probeAllSupervisorControlLoadingIndex
+0x0001C638	0x00000008	[  7] __logos_orig$_ungrouped$ThermalManager$getPotentialForcedThermalPressureLevel
+0x0001C640	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$initForFastLoop$noDisplay$powerSaveParams$powerZoneParams$
+0x0001C648	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setCPMSMitigationsEnabled$
+0x0001C650	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$powerSaveActive
+0x0001C658	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setPowerSaveToken$
+0x0001C660	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setCPULevel$
+0x0001C668	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setDVD1Level$
+0x0001C670	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$updateCPU
+0x0001C678	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$updateGPU
+0x0001C680	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$updatePackage
+0x0001C688	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setCPULowPowerTarget$
+0x0001C690	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setPackageLowPowerTarget
+0x0001C698	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setMaxCPUPowerTarget$useLegacyPath$setProperty$
+0x0001C6A0	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setCPUPowerCeiling$fromDecisionSource$
+0x0001C6A8	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setCPUPowerCeiling$forDVD1Contributor$
+0x0001C6B0	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setCPUPowerFloor$fromDecisionSource$
+0x0001C6B8	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setCPUPowerZoneTarget$
+0x0001C6C0	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setGPUPowerCeiling$fromDecisionSource$
+0x0001C6C8	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setGPUPowerFloor$fromDecisionSource$
+0x0001C6D0	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setPackagePowerCeiling$fromDecisionSource$
+0x0001C6D8	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setPackagePowerFloor$fromDecisionSource$
+0x0001C6E0	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setGPUPowerZoneTarget$
+0x0001C6E8	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setSGXLevel$
+0x0001C6F0	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setMaxPackagePower$
+0x0001C6F8	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setMaxGraphicsDrivePowerTarget$
+0x0001C700	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setPackagePowerBudgetDirect$withDetails$
+0x0001C708	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setServiceProperty$key$value$scaleToFixedPoint$
+0x0001C710	0x00000008	[  7] __logos_orig$_ungrouped$MitigationController$setDieTempControllerProperty$level$scaleToFixedPoint$
+0x0001C718	0x00000008	[  7] __logos_meta_orig$_ungrouped$NSDictionary$dictionaryWithContentsOfFile$
+0x0001C720	0x00000008	[  7] __logos_orig$_ungrouped$TableDrivenDecisionTree$evaluateDecisionTree
+0x0001C728	0x00000008	[  7] __logos_orig$_ungrouped$TableDrivenDecisionTree$actionComponentControl
+0x0001C730	0x00000008	[  7] __logos_orig$_ungrouped$TableDrivenDecisionTree$readReleaseRateForAllComponents
+0x0001C738	0x00000008	[  7] __logos_orig$_ungrouped$TableDrivenDecisionTree$getReleaseRateForComponent$
+0x0001C740	0x00000008	[  7] __logos_orig$_ungrouped$NotificationManager$updateThermalPressureLevelNotification$shouldForceThermalPressure$
+0x0001C748	0x00000008	[  7] __logos_orig$_ungrouped$NotificationManager$updateThermalNotification$
+0x0001C750	0x00000008	[  7] __logos_orig$_ungrouped$NotificationManager$setThermalPressureLevelNotification$
+0x0001C758	0x00000008	[  7] __logos_orig$_ungrouped$NotificationManager$updateThermalMitigationNotification$
+0x0001C760	0x00000008	[  7] __logos_orig$_ungrouped$NotificationManager$updatetimeToMitigateNotification$AndReasonCode$
+0x0001C768	0x00000008	[  7] __logos_orig$_ungrouped$SupervisorControl$calculateControlEffort$trigger$
+0x0001C770	0x00000008	[  7] __logos_orig$_ungrouped$SupervisorControl$maxLIForComponent$
+0x0001C778	0x00000008	[  7] __logos_orig$_ungrouped$SupervisorControl$releaseMaxLIForComponent$releaseRate$
+0x0001C780	0x00000008	[  7] __logos_orig$_ungrouped$SupervisorControl$shouldForceThermalLevelForThreshold$
+0x0001C788	0x00000008	[  7] __logos_orig$_ungrouped$SupervisorControl$shouldEnforceLightThermalPressure
+0x0001C790	0x00000008	[  7] __logos_orig$_ungrouped$ComponentControl$updatePowerParameters$
+0x0001C798	0x00000008	[  7] __logos_orig$_ungrouped$ComponentControl$setMaxLoadingIndex$releaseIndex$
+0x0001C7A0	0x00000008	[  7] __logos_orig$_ungrouped$ComponentControl$setMaxLoadingIndex$
+0x0001C7A8	0x00000008	[  7] __logos_orig$_ungrouped$ComponentControl$maxLoadingIndex
+0x0001C7B0	0x00000008	[  7] __logos_orig$_ungrouped$ComponentControl$shouldDoCPMSActions
+0x0001C7B8	0x00000008	[  7] __logos_orig$_ungrouped$ComponentControl$setCPMSMitigationState$
+0x0001C7C0	0x00000008	[  7] __logos_orig$_ungrouped$BackLightCC$setMaxLICeiling$
+0x0001C7C8	0x00000008	[  7] __logos_orig$_ungrouped$BackLightCC$setMaxLICeilingSoft$
+0x0001C7D0	0x00000008	[  7] __logos_orig$_ungrouped$BackLightCC$shouldSuppressMitigations
+0x0001C7D8	0x00000008	[  7] __logos_orig$_ungrouped$BackLightCC$setBrightnessKey$value$
+0x0001C7E0	0x00000008	[  7] __logos_orig$_ungrouped$CPMSHelper$publishDetailedMitigationArrayToCPMS
+0x0001C7E8	0x00000008	[  7] __logos_orig$_ungrouped$CPMSHelper$addToCPMSMitigationArray$forComponent$
+0x0001C7F0	0x00000008	[  7] __logos_orig$_ungrouped$CPMSHelper$addToCPMSMitigationArray$withDetails$forComponent$
+0x0001C7F8	0x00000008	[  7] __logos_orig$_ungrouped$IOServiceOpen
+0x0001C800	0x00000008	[  7] __logos_orig$_ungrouped$IOServiceClose
+0x0001C808	0x00000008	[  7] __logos_orig$_ungrouped$IOConnectCallMethod
+0x0001C810	0x00000008	[  7] __logos_orig$_ungrouped$IOConnectCallStructMethod
+0x0001C818	0x00000008	[  7] __logos_orig$_ungrouped$IORegistryEntrySetCFProperty
+0x0001C820	0x00000008	[  7] __logos_orig$_ungrouped$IORegistryEntrySetCFProperties
+0x0001C828	0x00000004	[  7] _g_stateLock
+0x0001C82C	0x00000004	[  7] _g_modeLock
+0x0001C830	0x00000004	[  7] _g_userSelectedPowerMode
+0x0001C834	0x00000004	[  7] _g_powerMode
+0x0001C838	0x00000008	[  7] _CPUthermalRuntimeLog.logger
+0x0001C840	0x00000008	[  7] _CPUthermalRuntimeLog.onceToken
+0x0001C848	0x00000008	[  7] _g_brightnessRecommitLock
+0x0001C850	0x00000008	[  7] _g_lastBrightnessRecommitSchedule
+0x0001C858	0x00000004	[  7] _g_applyLock
+0x0001C85C	0x00000004	[  7] _g_applyingPowerMode
+0x0001C860	0x00000008	[  7] _g_controllerLock
+0x0001C868	0x00000008	[  7] _cpuMaxPowerPropertyName.propertyName
+0x0001C870	0x00000008	[  7] _cpuMaxPowerPropertyName.once
+0x0001C878	0x00000004	[  7] _g_runtimeLock
+0x0001C87C	0x00000001	[  7] _g_lowPowerApplyPulseScheduled
+0x0001C87D	0x00000003	[  7] _g_fullPowerRecoveryPulseScheduled
+0x0001C880	0x00000008	[  7] _CPUthermalEngineQueue.queue
+0x0001C888	0x00000008	[  7] _CPUthermalEngineQueue.onceToken
+0x0001C890	0x00000008	[  7] _g_thermalResetLock
+0x0001C898	0x00000008	[  7] _g_lastThermalReset
+0x0001C8A0	0x00000008	[  7] _g_nominalLock
+0x0001C8A8	0x00000008	[  7] _g_lastNominalCorrection
+0x0001C8B0	0x00000008	[  7] _g_lastFastRepairTime
+0x0001C8B8	0x00000008	[  7] _CPUthermalRememberCoreBrightnessMaximum.tried
+0x0001C8C0	0x00000008	[  7] _restoreUserModeAfterWake.lastWakeRestore
+0x0001C8C8	0x00000001	[  7] _CPUthermalStartBacklightAuditTimer.started
+0x0001C8C9	0x00000003	[  7] _g_backlightRecoveryScheduled
+0x0001C8CC	0x00000004	[  7] _g_backlightCapLock
+0x0001C8D0	0x00000004	[  7] _g_connLock
+0x0001C8D4	0x00000004	[  7] _g_connCount
+0x0001C8D8	0x00000200	[  7] _g_conns
+
+# Dead Stripped Symbols:
+#        	Size    	File  Name
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000008	[  7] 8-byte-literal
+<<dead>>	0x00000002	[  7] literal string: v
+<<dead>>	0x00000002	[  7] literal string: @
+<<dead>>	0x00000002	[  7] literal string: :
+<<dead>>	0x0000000E	[  7] literal string: MaxBrightness
+<<dead>>	0x00000008	[  7] literal string: thermal
+<<dead>>	0x0000000C	[  7] literal string: temperature
+<<dead>>	0x00000009	[  7] literal string: throttle
+<<dead>>	0x0000000B	[  7] literal string: mitigation
+<<dead>>	0x0000001E	[  7] literal string: dictionaryWithContentsOfFile:
+<<dead>>	0x0000000C	[  7] literal string: doubleValue
+<<dead>>	0x00000022	[  7] literal string: putDeviceInThermalSimulationMode:
+<<dead>>	0x00000008	[  7] anon
+<<dead>>	0x00000008	[  7] anon
+<<dead>>	0x00000008	[  7] anon
+<<dead>>	0x00000018	[  7] _g_restoringFullPower
+<<dead>>	0x00000018	[  7] _g_reassertingSharedBudgets
+<<dead>>	0x00000018	[  7] _g_reassertingLowPower
+<<dead>>	0x00000001	[  7] literal string: 
+<<dead>>	0x00000008	[  7] ltmp18
+<<dead>>	0x00000008	[  7] anon

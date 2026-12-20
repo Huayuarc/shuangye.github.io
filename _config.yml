@@ -1,0 +1,35 @@
+# Jekyll 配置：APT 源文件在仓库根目录，不能被 Jekyll 渲染覆盖
+title: 霜叶
+description: 霜叶的博客
+author: Huayuarc
+lang: zh-CN
+url: https://shuangye.github.io
+baseurl: ""
+remote_theme: jekyll/minima
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+jekyll-archives: null
+exclude:
+  - .github/
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
+  - sources/
+  - debs/
+  - packages/
+  - depictions/
+  - scripts/
+  - tools/
+  - symbols/
+  - diag/
+  - tweaks/
+  - apelin/
+  - Packages
+  - Packages.xz
+  - Release
+  - CydiaIcon.png
+  - index.html
+  - build-push.sh
+  - pull-debs.sh
+  - AGENTS.md

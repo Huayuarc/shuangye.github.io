@@ -1,0 +1,80 @@
+# GitHub Pages + Jekyll 自动构建部署
+# 推送到 main 分支时自动触发
+
+name: Deploy Jekyll to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+      - name: Overlay APT repository (Packages, debs, depictions, symbols)
+        run: |
+          set -e
+          SITE="${{ github.workspace }}/_site"
+          mkdir -p "$SITE/debs"
+          # APT 索引与包文件原样覆盖 Jekyll 产物，保证源可用
+          cp -f Packages Packages.xz Release "$SITE/" 2>/dev/null || true
+          cp -f debs/*.deb "$SITE/debs/" 2>/dev/null || true
+          [ -d depictions ] && cp -R depictions "$SITE/depictions" || true
+          [ -d symbols ] && cp -R symbols "$SITE/symbols" || true
+          cp -f CydiaIcon.png "$SITE/" 2>/dev/null || true
+          touch "$SITE/.nojekyll"
+          echo "=== _site 根 ==="
+          ls -la "$SITE" | head -20
+          echo "=== Packages 条目 ==="
+          grep -c '^Package:' "$SITE/Packages" || true
+
+      - name: Verify APT overlay
+        run: |
+          set -e
+          SITE="${{ github.workspace }}/_site"
+          echo "=== Packages 条目 ==="
+          grep -c '^Package:' "$SITE/Packages"
+          echo "=== debs 目录 ==="
+          ls -la "$SITE/debs" | head -20
+          # 索引里出现的每个 deb 必须真的在 _site 下，否则部署阻断
+          missing=0
+          while read -r fn; do
+            [ -f "$SITE/$fn" ] || { echo "::error::索引引用了不存在的文件: $fn"; missing=1; }
+          done < <(grep '^Filename:' "$SITE/Packages" | awk '{print $2}')
+          [ "$missing" -eq 0 ] || exit 1
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
