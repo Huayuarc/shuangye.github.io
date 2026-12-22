@@ -6,6 +6,11 @@ name: Deploy Jekyll to GitHub Pages
 on:
   push:
     branches: ["main"]
+  # 构建工作流用 GITHUB_TOKEN 推送 deb 不会触发 push 事件，
+  # 因此额外盯 build-theos 跑完后再部署一次，索引才不会落后一版
+  workflow_run:
+    workflows: ["Build Theos Projects"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +26,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # workflow_run 事件下 checkout 默认取触发运行的那个 SHA（不含刚推送的 deb），
+      # 统一显式取 main 的最新提交
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
