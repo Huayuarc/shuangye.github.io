@@ -118,6 +118,16 @@ jobs:
           fi
           ls -la "$HOME/theos/sdks/"
 
+      # xcodeproj 工程真正贵的是 Swift/Xcode 编译：缓存 DerivedData 并跳过 clean，
+      # 命中后编译时间能从 5–6 分钟压到 1–2 分钟
+      - name: Cache Xcode DerivedData
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData
+          key: xcode-dd-${{ hashFiles('debs/**/*.swift', 'debs/**/*.pbxproj', 'debs/**/Makefile') }}
+          restore-keys: |
+            xcode-dd-
+
       - name: Build rootless (arm64)
         id: build-rootless
         working-directory: debs
@@ -292,7 +302,12 @@ jobs:
             echo ""
             echo "=== 编译 [$proj] roothide (arm64e) ==="
             pushd "$proj" >/dev/null
-            make clean 2>/dev/null || true
+            # xcodeproj 工程靠 DerivedData 缓存做增量编译，clean 会把缓存全部作废
+            if grep -qE '^CI_ROOTHIDE_ONLY[[:space:]]*[:?]?=[[:space:]]*1' "$mf" 2>/dev/null; then
+              echo "=== [$proj] 跳过 make clean（走增量编译）==="
+            else
+              make clean 2>/dev/null || true
+            fi
             LOGFILE="/tmp/build-roothide-${proj}.log"
             make THEOS_PACKAGE_SCHEME=roothide FINALPACKAGE=1 2>&1 | tee "$LOGFILE"
             build_rc=${PIPESTATUS[0]}
