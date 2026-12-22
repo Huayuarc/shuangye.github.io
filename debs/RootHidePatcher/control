@@ -1,0 +1,12 @@
+Package: com.roothide.patcher
+Name: RootHide Patcher
+Version: 2.0.0
+Architecture: iphoneos-arm64e
+Depends: firmware (>= 15.0), libxar1, ldid, file, dpkg, gawk, plutil(>= 0.2.2-1), uikittools(>= 2.1.6-4)
+Description: patch rootless package to roothide, not work for all packages.
+Maintainer: roothide
+Author: roothide
+Section: Utilities
+Icon: https://github.com/roothide/RootHidePatcher/blob/master/derootifier-2-modified.png?raw=true
+Depiction: https://github.com/roothide/RootHidePatcher
+Support: https://github.com/roothide/RootHidePatcher

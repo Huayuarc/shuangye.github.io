@@ -1,0 +1,30 @@
+# RootHidePatcher（Derootifier）2.0.0
+
+上游：<https://github.com/roothide/RootHidePatcher>（作者 roothide，版本 2.0.0，附 LICENSE）。
+本目录是该源的镜像工程，仅做「能在本仓库 CI 里编译」的最小改动，其余代码未动。
+
+## 与本仓库 CI 的适配（仅 3 处）
+
+1. `Makefile`：`ARCHS = arm64` → `ARCHS ?= arm64`，让 CI 导出的 `ARCHS` 生效
+   （rootless 传 `arm64`，roothide 传 `arm64 arm64e`），本地直接 `make` 仍回落 arm64。
+2. `Makefile`：删掉写死的 `DEB_ARCH = iphoneos-arm64e`，改由 Theos 按
+   `THEOS_PACKAGE_SCHEME` 推导（rootless → `iphoneos-arm64`，roothide → `iphoneos-arm64e`）。
+3. `.github/workflows/build-theos.yml`：工程识别正则加入 `XCODEPROJ_NAME`，
+   并为 `*.pbxproj` / `*.entitlements` / `*.tbd` / `*.json` 等补上触发路径 ——
+   否则 `xcodeproj.mk` 工程会因为 Makefile 里没有 `TWEAK_NAME`/`APPLICATION_NAME` 被整条跳过。
+
+## 构建方式
+
+`makefiles/xcodeproj.mk` 工程：Theos 在 macOS runner 上调用 `xcodebuild` 编译
+`RootHidePatcher.xcodeproj` 的 `RootHidePatcher` scheme，再按 `INSTALL_PATH = /Applications`
+（rootless 时落到 `/var/jb/Applications`）打进 deb，用 `ldid -Sentitlements.plist` 重签。
+
+- 产物：`com.roothide.patcher_2.0.0_iphoneos-arm64.deb`（rootless）、
+  `com.roothide.patcher_2.0.0_iphoneos-arm64e.deb`（roothide）
+- 依赖（库内容，仅在设备安装时用到）：`libxar1, ldid, file, dpkg, gawk, plutil, uikittools`
+- `cctools/`、`patch.sh`、`build.command` 是 App 运行时/本地打包用的资源，CI 不执行 `build.command`。
+
+## 本地（非 CI）打包
+
+macOS 上 `make package THEOS_PACKAGE_SCHEME=roothide FINALPACKAGE=1`；
+或在 Xcode 里跑 `build.command` 出 ipa。iSH 里不做本地编译。

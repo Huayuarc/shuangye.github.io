@@ -22,6 +22,16 @@ on:
       - "debs/**/*.plist"
       - "debs/**/*.png"
       - "debs/**/*.strings"
+      - "debs/**/*.pbxproj"
+      - "debs/**/*.xcscheme"
+      - "debs/**/*.entitlements"
+      - "debs/**/*.xib"
+      - "debs/**/*.storyboard"
+      - "debs/**/*.xcassets/**"
+      - "debs/**/*.json"
+      - "debs/**/*.sh"
+      - "debs/**/*.tbd"
+      - "debs/**/*.modulemap"
       - ".github/workflows/build-theos.yml"
   workflow_dispatch:
 
@@ -104,7 +114,7 @@ jobs:
               echo "=== 跳过未变更工程 [$proj] ==="
               continue
             fi
-            grep -qE "(TWEAK_NAME|TOOL_NAME|APPLICATION_NAME)" "$mf" 2>/dev/null || continue
+            grep -qE "(TWEAK_NAME|TOOL_NAME|APPLICATION_NAME|XCODEPROJ_NAME)" "$mf" 2>/dev/null || continue
 
             echo ""
             echo "=== 编译 [$proj] rootless (arm64) ==="
@@ -228,7 +238,7 @@ jobs:
             proj="${proj%/}"
             mf="${proj}/Makefile"
             [ -f "$mf" ] || continue
-            grep -qE "(TWEAK_NAME|TOOL_NAME|APPLICATION_NAME)" "$mf" 2>/dev/null || continue
+            grep -qE "(TWEAK_NAME|TOOL_NAME|APPLICATION_NAME|XCODEPROJ_NAME)" "$mf" 2>/dev/null || continue
             if [ -n "${CHANGED:-}" ] && ! echo "$CHANGED" | grep -qw "$proj"; then
               echo "=== 跳过未变更工程 [$proj] ==="
               continue
