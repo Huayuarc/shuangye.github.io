@@ -22,6 +22,14 @@
 - 产物：`com.roothide.patcher_2.0.0_iphoneos-arm64.deb`（rootless）、
   `com.roothide.patcher_2.0.0_iphoneos-arm64e.deb`（roothide）
 - 依赖（库内容，仅在设备安装时用到）：`libxar1, ldid, file, dpkg, gawk, plutil, uikittools`
+4. `patch.sh`（运行时转换脚本，2026-12-22 本地修复）：旧逻辑在 `AutoPatches`/`DynamicPatches`
+   模式下用 `cp -a "$TEMPDIR_NEW"/.` 把整份 payload 再复制到
+   `var/mobile/Library/pkgmirror/DEBIAN.<pkg>/`，导致转换后的包在 Sileo「已安装的文件」里
+   多出一整棵重复目录树（体积也翻倍）。现改为**只镜像 DEBIAN 元数据**（control + 维护脚本），
+   并按 `AGENTS.md` 的要求仅在 `AutoPatches` 下生成（rootless-compat 只读其中的
+   `control` 与 `*.roothidepatch`）；`DynamicPatches`/直接转换不再产生任何 `var` 目录。
+   顺带把 pkgmirror 的 `chown/chmod` 包进存在性判断，避免 `set -e` 下中断转换。
+
 - `cctools/`、`patch.sh`、`build.command` 是 App 运行时/本地打包用的资源，CI 不执行 `build.command`。
 
 ## 本地（非 CI）打包

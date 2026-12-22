@@ -228,14 +228,16 @@ if [ ! -z "$rootfsfiles" ]; then
     mkdir "$TEMPDIR_NEW"/rootfs
     mv -f "$TEMPDIR_OLD"/* "$TEMPDIR_NEW"/rootfs/
 fi
-# some packages have both /var/jb/var/xxx and /var/xxx, same file same name
-if [ ! -z "$3" ]; then
-    mkdir -p "$TEMPDIR_OLD"/pkgmirror
-    cp -a "$TEMPDIR_NEW"/. "$TEMPDIR_OLD"/pkgmirror/
-    mv "$TEMPDIR_OLD"/pkgmirror/DEBIAN "$TEMPDIR_OLD"/pkgmirror/DEBIAN.$DEB_PACKAGE
+# rootless-compat（AutoPatches）运行时只读 pkgmirror/DEBIAN.<pkg>/control
+# 和 *.roothidepatch 标记，因此这里只镜像 DEBIAN 元数据。
+# 旧写法用 `cp -a "$TEMPDIR_NEW"/.` 把整份 payload 再复制一遍，结果是转换后的包
+# 在 var/mobile/Library/pkgmirror 下多出一整棵重复目录树，deb 体积也翻倍，且
+# 在 Sileo「已安装的文件」里显示成多出来的 var 目录。
+if [ "$3" == "AutoPatches" ]; then
+    mkdir -p "$TEMPDIR_OLD"/pkgmirror/DEBIAN.$DEB_PACKAGE
+    cp -a "$TEMPDIR_NEW"/DEBIAN/. "$TEMPDIR_OLD"/pkgmirror/DEBIAN.$DEB_PACKAGE/ 2>/dev/null || true
     mkdir -p "$TEMPDIR_NEW"/var/mobile/Library
     mv "$TEMPDIR_OLD"/pkgmirror "$TEMPDIR_NEW"/var/mobile/Library/
-# append after "Package" : "Status: install ok installed" > "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/DEBIAN.$DEB_PACKAGE/control
 fi
 
 #rm -f "$TEMPDIR_NEW"/DEBIAN/list "$TEMPDIR_NEW"/DEBIAN/md5sums
@@ -348,10 +350,11 @@ done
 done
 
     
-if [ ! -z "$3" ]; then
+# pkgmirror 只在 AutoPatches 下存在；DynamicPatches/直接转换没有它，别让 chown 中断脚本
+if [ -d "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror ]; then
     cp "$TEMPDIR_NEW"/DEBIAN/*.roothidepatch "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/DEBIAN.$DEB_PACKAGE/ >/dev/null 2>&1 || true
-    chown -R 501:501 "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/
-    chmod -R 0755 "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/
+    chown -R 501:501 "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/ 2>/dev/null || true
+    chmod -R 0755 "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/ 2>/dev/null || true
 fi
 
 $SED -i '/^$/d' "$TEMPDIR_NEW"/DEBIAN/control
