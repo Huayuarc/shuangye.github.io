@@ -228,17 +228,9 @@ if [ ! -z "$rootfsfiles" ]; then
     mkdir "$TEMPDIR_NEW"/rootfs
     mv -f "$TEMPDIR_OLD"/* "$TEMPDIR_NEW"/rootfs/
 fi
-# rootless-compat（AutoPatches）运行时只读 pkgmirror/DEBIAN.<pkg>/control
-# 和 *.roothidepatch 标记，因此这里只镜像 DEBIAN 元数据。
-# 旧写法用 `cp -a "$TEMPDIR_NEW"/.` 把整份 payload 再复制一遍，结果是转换后的包
-# 在 var/mobile/Library/pkgmirror 下多出一整棵重复目录树，deb 体积也翻倍，且
-# 在 Sileo「已安装的文件」里显示成多出来的 var 目录。
-if [ "$3" == "AutoPatches" ]; then
-    mkdir -p "$TEMPDIR_OLD"/pkgmirror/DEBIAN.$DEB_PACKAGE
-    cp -a "$TEMPDIR_NEW"/DEBIAN/. "$TEMPDIR_OLD"/pkgmirror/DEBIAN.$DEB_PACKAGE/ 2>/dev/null || true
-    mkdir -p "$TEMPDIR_NEW"/var/mobile/Library
-    mv "$TEMPDIR_OLD"/pkgmirror "$TEMPDIR_NEW"/var/mobile/Library/
-fi
+# rootless-compat（AutoPatches）只在运行时需要 pkgmirror/DEBIAN.<pkg>/control，
+# 这个记录改由 postinst 在设备上现场生成（见文件末尾），包里不再预置任何 var/ 目录，
+# 转换结果就是标准隐根包布局：DEBIAN/ + Library/ + Applications/ ...
 
 #rm -f "$TEMPDIR_NEW"/DEBIAN/list "$TEMPDIR_NEW"/DEBIAN/md5sums
 
@@ -349,13 +341,6 @@ done
   fi
 done
 
-    
-# pkgmirror 只在 AutoPatches 下存在；DynamicPatches/直接转换没有它，别让 chown 中断脚本
-if [ -d "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror ]; then
-    cp "$TEMPDIR_NEW"/DEBIAN/*.roothidepatch "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/DEBIAN.$DEB_PACKAGE/ >/dev/null 2>&1 || true
-    chown -R 501:501 "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/ 2>/dev/null || true
-    chmod -R 0755 "$TEMPDIR_NEW"/var/mobile/Library/pkgmirror/ 2>/dev/null || true
-fi
 
 $SED -i '/^$/d' "$TEMPDIR_NEW"/DEBIAN/control
 $SED -i 's|iphoneos-arm64|iphoneos-arm64e|g' "$TEMPDIR_NEW"/DEBIAN/control
@@ -378,6 +363,36 @@ if [ "$PreDepends" != "" ]; then
     fi
 fi
 
+
+# AutoPatches：把 rootless-compat 需要的 pkgmirror 记录放到 postinst 里现场生成，
+# 这样 deb 的文件列表里没有 var/，卸载时由 postrm 一并清掉（记录不是包内文件）。
+if [ "$3" == "AutoPatches" ]; then
+    [ -f "$TEMPDIR_NEW"/DEBIAN/postinst ] || printf '#!/bin/sh\n' > "$TEMPDIR_NEW"/DEBIAN/postinst
+    _pi_tmp=$(mktemp)
+    {
+        head -n 1 "$TEMPDIR_NEW"/DEBIAN/postinst
+        cat <<SNIPEOF
+# roothide: rootless-compat 的 pkgmirror 记录（安装时生成，不占包内文件）
+mkdir -p /var/mobile/Library/pkgmirror/DEBIAN.$DEB_PACKAGE 2>/dev/null || true
+cp -f /var/lib/dpkg/info/$DEB_PACKAGE.control /var/mobile/Library/pkgmirror/DEBIAN.$DEB_PACKAGE/control 2>/dev/null || true
+chown -R 501:501 /var/mobile/Library/pkgmirror/DEBIAN.$DEB_PACKAGE 2>/dev/null || true
+chmod -R 0755 /var/mobile/Library/pkgmirror/DEBIAN.$DEB_PACKAGE 2>/dev/null || true
+SNIPEOF
+        tail -n +2 "$TEMPDIR_NEW"/DEBIAN/postinst
+    } > "$_pi_tmp"
+    mv "$_pi_tmp" "$TEMPDIR_NEW"/DEBIAN/postinst
+    chmod 0755 "$TEMPDIR_NEW"/DEBIAN/postinst
+
+    [ -f "$TEMPDIR_NEW"/DEBIAN/postrm ] || printf '#!/bin/sh\n' > "$TEMPDIR_NEW"/DEBIAN/postrm
+    _pr_tmp=$(mktemp)
+    {
+        head -n 1 "$TEMPDIR_NEW"/DEBIAN/postrm
+        printf '# roothide: 清掉 postinst 生成的 pkgmirror 记录\nrm -rf /var/mobile/Library/pkgmirror/DEBIAN.%s 2>/dev/null || true\n' "$DEB_PACKAGE"
+        tail -n +2 "$TEMPDIR_NEW"/DEBIAN/postrm
+    } > "$_pr_tmp"
+    mv "$_pr_tmp" "$TEMPDIR_NEW"/DEBIAN/postrm
+    chmod 0755 "$TEMPDIR_NEW"/DEBIAN/postrm
+fi
 
 find "$TEMPDIR_NEW" -name ".DS_Store" -delete
 dpkg-deb -Zzstd -b "$TEMPDIR_NEW" "$OUTPUT_PATH"

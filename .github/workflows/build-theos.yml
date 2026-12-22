@@ -51,6 +51,15 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      # GitHub 托管的 runner 每轮都是全新沙箱，只能靠 cache 持久化：
+      # 命中就整目录复用（含 SDK 与子模块），未命中才浅克隆
+      - name: Cache Theos
+        id: cache-theos
+        uses: actions/cache@v4
+        with:
+          path: ~/theos
+          key: theos-roothide-2026-12-22-v1
+
       # SDK 压缩包只有 ~30MB，缓存它比每次重新下载 + 解压快得多
       - name: Cache iOS SDK tarball
         uses: actions/cache@v4
@@ -78,27 +87,35 @@ jobs:
           export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
           brew install ldid dpkg 2>/dev/null || true
 
-          echo "=== 克隆 roothide Theos（浅克隆，含子模块）==="
-          rm -rf "$HOME/theos"
-          git clone --depth 1 --recursive --shallow-submodules --branch master \
-            https://github.com/roothide/theos.git "$HOME/theos"
+          if [ -d "$HOME/theos/makefiles" ]; then
+            echo "=== 命中 Theos 缓存，跳过克隆 ==="
+          else
+            echo "=== 克隆 roothide Theos（浅克隆，含子模块）==="
+            rm -rf "$HOME/theos"
+            git clone --depth 1 --recursive --shallow-submodules --branch master \
+              https://github.com/roothide/theos.git "$HOME/theos"
+          fi
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
           echo "=== 验证 roothide vendor ==="
           ls -la "$HOME/theos/vendor/include/roothide.h" || echo "MISSING roothide.h"
           ls -la "$HOME/theos/vendor/mod/roothide/" || echo "MISSING roothide mod"
           ls -la "$HOME/theos/vendor/lib/libroothide.tbd" || echo "MISSING libroothide.tbd"
 
-          # SDK：命中缓存就直接解压本地压缩包
+          # SDK：Theos 缓存里已带 SDK 就直接用，否则从缓存的压缩包解压
           mkdir -p "$HOME/theos/sdks" "$HOME/sdk-cache"
           SDK_XZ="$HOME/sdk-cache/iPhoneOS16.5.sdk.tar.xz"
-          if [ ! -s "$SDK_XZ" ]; then
-            echo "=== 下载 SDK ==="
-            curl -fsSL --retry 3 -o "$SDK_XZ" \
-              "https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz"
+          if [ -d "$HOME/theos/sdks/iPhoneOS16.5.sdk" ]; then
+            echo "=== 复用 Theos 缓存中的 SDK ==="
           else
-            echo "=== 复用缓存的 SDK 压缩包 ==="
+            if [ ! -s "$SDK_XZ" ]; then
+              echo "=== 下载 SDK ==="
+              curl -fsSL --retry 3 -o "$SDK_XZ" \
+                "https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz"
+            else
+              echo "=== 复用缓存的 SDK 压缩包 ==="
+            fi
+            tar -xf "$SDK_XZ" -C "$HOME/theos/sdks/"
           fi
-          tar -xf "$SDK_XZ" -C "$HOME/theos/sdks/"
           ls -la "$HOME/theos/sdks/"
 
       - name: Build rootless (arm64)

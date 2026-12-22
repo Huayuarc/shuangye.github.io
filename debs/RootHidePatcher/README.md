@@ -29,6 +29,10 @@
    并按 `AGENTS.md` 的要求仅在 `AutoPatches` 下生成（rootless-compat 只读其中的
    `control` 与 `*.roothidepatch`）；`DynamicPatches`/直接转换不再产生任何 `var` 目录。
    顺带把 pkgmirror 的 `chown/chmod` 包进存在性判断，避免 `set -e` 下中断转换。
+5. `patch.sh`（2.0.2）：进一步**不在包里预置任何 `var/`**。rootless-compat 需要的
+   `var/mobile/Library/pkgmirror/DEBIAN.<pkg>/control` 改由 postinst 在设备上现场生成
+   （从 `/var/lib/dpkg/info/<pkg>.control` 复制），postrm 卸载时删除。转换结果就是标准
+   隐根布局 `DEBIAN/ + Library/ + Applications/`，Sileo 文件列表里不再出现多余的 var 目录。
 
 - `cctools/`、`patch.sh`、`build.command` 是 App 运行时/本地打包用的资源，CI 不执行 `build.command`。
 
