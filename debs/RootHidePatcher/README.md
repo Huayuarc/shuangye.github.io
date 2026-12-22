@@ -32,6 +32,14 @@
 
 - `cctools/`、`patch.sh`、`build.command` 是 App 运行时/本地打包用的资源，CI 不执行 `build.command`。
 
+## 构建提速（2026-12-22）
+
+- `Makefile` 里 `CI_ROOTHIDE_ONLY = 1`：CI 的 rootless 那轮直接跳过该工程，Xcode 只编一次
+  （App 只需 roothide 包，双架构编译纯粹浪费 5–6 分钟）。
+- `ARCHS = arm64`：单切片，跳过 arm64e 编译；arm64 在全部 A 系列设备上可运行。
+- 工作流侧：Theos 改浅克隆（`--depth 1 --recursive --shallow-submodules`）、SDK 压缩包进
+  Actions 缓存、SwiftPM 解析缓存、`HOMEBREW_NO_AUTO_UPDATE=1`、任务 30 分钟超时。
+
 ## 本地（非 CI）打包
 
 macOS 上 `make package THEOS_PACKAGE_SCHEME=roothide FINALPACKAGE=1`；
