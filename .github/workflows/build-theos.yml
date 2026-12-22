@@ -379,6 +379,8 @@ jobs:
 
       - name: Clean build artifacts (keep source)
         if: success() && steps.build-rootless.outputs.exit_code == 0
+        # 纯清理步骤：deb 已经推上去了，这里失败不该把整轮构建标成红的
+        continue-on-error: true
         run: |
           set -x
           git config user.name "github-actions[bot]"
@@ -410,6 +412,6 @@ jobs:
           if git diff --quiet --cached; then
             echo "无变更，跳过提交"
           else
-            git commit -m "chore: 清理构建产物（保留源码） [ci skip]"
-            git push
+            git commit -m "chore: 清理构建产物（保留源码） [ci skip]" || true
+            git push || echo "清理提交推送失败（不影响产物）"
           fi

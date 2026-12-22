@@ -31,3 +31,5 @@ clean::
 
 after-install::
 	install.exec 'uiopen -b com.roothide.patcher'
+
+# 重新构建触发标记（2026-12-22 2.0.1）
