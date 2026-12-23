@@ -154,6 +154,28 @@ jobs:
           fi
           exit "$failed"
 
+      # 失败时把错误摘要写进仓库 ci-status/last-error.txt（[skip ci]），
+      # 这样不依赖 GitHub API 也能用 raw 直链看到失败原因
+      - name: Report failure
+        if: failure()
+        run: |
+          set -u
+          mkdir -p ci-status
+          {
+            echo "run: ${{ github.run_id }}  at: $(date -u)  head: ${{ github.sha }}"
+            for f in /tmp/build-*.log; do
+              [ -e "$f" ] || continue
+              echo "===== $(basename "$f") ====="
+              grep -niE 'error:|fatal error|No such file|undefined' "$f" | head -20 || true
+              echo "--- tail ---"; tail -30 "$f"
+            done
+          } > ci-status/last-error.txt
+          git add -f ci-status/last-error.txt
+          git -c user.name='github-actions[bot]' -c user.email='github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "chore: CI 失败日志 [skip ci]" || exit 0
+          git pull --rebase --depth 1 origin main >/dev/null 2>&1 || true
+          git push || true
+
       # 单次提交回传：debs/ 是站点发布源（Pages 部署时现场生成 Packages 索引），
       # packages/ 是历史约定目录；每个包每个架构只留最新两个版本
       - name: Publish debs
