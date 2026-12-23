@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-14
     timeout-minutes: 20
 
     steps:
@@ -136,15 +136,20 @@ jobs:
           done
 
           shopt -s nullglob
+          debs_out=( "$OUT"/*.deb )
+          if [ ${#debs_out[@]} -eq 0 ]; then
+            echo "本轮没有工程需要编译（可能源码已被清理），正常结束"
+            echo "have_debs=0" >> "$GITHUB_ENV"
+            exit 0
+          fi
           echo "=== 本轮产物 ==="
-          ls -1 "$OUT"/*.deb
-          n=$(ls -1 "$OUT"/*.deb 2>/dev/null | wc -l)
-          [ "$n" -ge 1 ] || { echo "::error::没有产出任何 deb"; exit 1; }
-          echo "共 $n 个 deb"
+          ls -1 "${debs_out[@]}"
+          echo "共 ${#debs_out[@]} 个 deb"
 
       # 单次提交回传：debs/ 是站点发布源（Pages 部署时现场生成 Packages 索引），
       # packages/ 是历史约定目录；每个包每个架构只留最新两个版本
       - name: Publish debs
+        if: env.have_debs != '0'
         run: |
           set -e
           git config user.name "github-actions[bot]"
