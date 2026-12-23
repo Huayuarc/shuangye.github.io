@@ -48,3 +48,4 @@
 
 macOS 上 `make package THEOS_PACKAGE_SCHEME=roothide FINALPACKAGE=1`；
 或在 Xcode 里跑 `build.command` 出 ipa。iSH 里不做本地编译。
+<!-- 触发标记：验证 macos-14 runner 是否正常出包（2026-12-23） -->
