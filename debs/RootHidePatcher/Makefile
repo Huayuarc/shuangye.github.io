@@ -33,5 +33,3 @@ clean::
 after-install::
 	install.exec 'uiopen -b com.roothide.patcher'
 
-# 这是只服务 roothide 的 App：CI 跳过 rootless 那一轮，省掉一次完整 Xcode 编译
-CI_ROOTHIDE_ONLY = 1

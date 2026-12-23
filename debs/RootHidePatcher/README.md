@@ -38,8 +38,8 @@
 
 ## 构建提速（2026-12-22）
 
-- `Makefile` 里 `CI_ROOTHIDE_ONLY = 1`：CI 的 rootless 那轮直接跳过该工程，Xcode 只编一次
-  （App 只需 roothide 包，双架构编译纯粹浪费 5–6 分钟）。
+- 双架构照常出包（rootless arm64 + roothide arm64e）：不再 clean，靠 Xcode DerivedData
+  增量，第二轮几乎只剩打包时间；工作流整体精简（无符号导出/无日志分支提交）。
 - `ARCHS = arm64`：单切片，跳过 arm64e 编译；arm64 在全部 A 系列设备上可运行。
 - 工作流侧：Theos 改浅克隆（`--depth 1 --recursive --shallow-submodules`）、SDK 压缩包进
   Actions 缓存、SwiftPM 解析缓存、`HOMEBREW_NO_AUTO_UPDATE=1`、任务 30 分钟超时。
