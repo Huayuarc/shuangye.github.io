@@ -15,14 +15,14 @@ on:
 # 新推送直接把排队中的旧运行取消，避免 15 分钟排队白等
 concurrency:
   group: build-theos-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 20
 
     steps:
