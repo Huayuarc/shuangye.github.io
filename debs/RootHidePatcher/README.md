@@ -49,3 +49,4 @@
 macOS 上 `make package THEOS_PACKAGE_SCHEME=roothide FINALPACKAGE=1`；
 或在 Xcode 里跑 `build.command` 出 ipa。iSH 里不做本地编译。
 <!-- 触发标记：失败日志回写验证（2026-12-23） -->
+
