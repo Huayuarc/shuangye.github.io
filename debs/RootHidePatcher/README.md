@@ -50,3 +50,11 @@ macOS 上 `make package THEOS_PACKAGE_SCHEME=roothide FINALPACKAGE=1`；
 或在 Xcode 里跑 `build.command` 出 ipa。iSH 里不做本地编译。
 <!-- 触发标记：失败日志回写验证（2026-12-23） -->
 
+6. rootless 闪退修复（2026-12-25）：rootless 设备没有 `libroothide.dylib`，
+   而 `Derootifier-Swift-Bridging.h` 只在模拟器（`TARGET_IPHONE_SIMULATOR`）才
+   `#define ROOTHIDE_USE_STUB`，真机 rootless 轮仍走真 API 并链接
+   `@loader_path/.jbroot/usr/lib/libroothide.dylib` → 启动时 dyld「Library missing」直接 abort。
+   现由 Makefile 在 `THEOS_PACKAGE_SCHEME=rootless` 时给 Xcode 传
+   `GCC_PREPROCESSOR_DEFINITIONS="ROOTHIDE_USE_STUB=1"`，走 `roothide/stub.h`
+   （jbroot/rootfs 变恒等函数，无 libroothide 链接）；roothide 轮保持真 API 不变。
+7. 版本号：`control` 与 Xcode `MARKETING_VERSION` 改为 `2.1.4-1+debug`。

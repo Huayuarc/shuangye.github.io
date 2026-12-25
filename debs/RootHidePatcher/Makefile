@@ -17,10 +17,20 @@ XCODE_SCHEME = RootHidePatcher
 
 XCODEPROJ_NAME = RootHidePatcher
 
+# rootless 轮必须走 stub：rootless 设备上没有 libroothide.dylib，
+# 二进制若链接 @loader_path/.jbroot/usr/lib/libroothide.dylib 会在启动时被 dyld 杀掉。
+# roothide 轮保持真 API（设备上有 libroothide）。
+ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
+ROOTHIDE_STUB_FLAGS = GCC_PREPROCESSOR_DEFINITIONS="ROOTHIDE_USE_STUB=1"
+else
+ROOTHIDE_STUB_FLAGS =
+endif
+
 RootHidePatcher_XCODEFLAGS = MARKETING_VERSION=$(THEOS_PACKAGE_BASE_VERSION) \
 	IPHONEOS_DEPLOYMENT_TARGET="$(IPHONEOS_DEPLOYMENT_TARGET)" \
 	CODE_SIGN_IDENTITY="" \
-	AD_HOC_CODE_SIGNING_ALLOWED=YES
+	AD_HOC_CODE_SIGNING_ALLOWED=YES \
+	$(ROOTHIDE_STUB_FLAGS)
 RootHidePatcher_XCODE_SCHEME = $(XCODE_SCHEME)
 RootHidePatcher_CODESIGN_FLAGS = -Sentitlements.plist
 RootHidePatcher_INSTALL_PATH = /Applications
