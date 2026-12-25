@@ -8,7 +8,8 @@ IPHONEOS_DEPLOYMENT_TARGET = 15.0
 
 INSTALL_TARGET_PROCESSES = Patcher
 
-THEOS_PACKAGE_SCHEME = roothide
+# THEOS_PACKAGE_SCHEME 由工作流按 scheme 传入（rootless / roothide）；
+# 不要在 Makefile 里写死，否则 rootless 轮会被强制成 roothide 架构。
 
 include $(THEOS)/makefiles/common.mk
 
