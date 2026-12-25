@@ -116,7 +116,7 @@ jobs:
             for scheme in rootless roothide; do
               if [ "$scheme" = rootless ]; then export ARCHS="arm64"; else export ARCHS="arm64 arm64e"; fi
               echo "=== [$proj] $scheme (ARCHS=$ARCHS) ==="
-              if ! make THEOS_PACKAGE_SCHEME="$scheme" FINALPACKAGE=1 package; then
+              if ! make THEOS_PACKAGE_SCHEME="$scheme" FINALPACKAGE=1 package 2>&1 | tee "/tmp/build-${proj}-${scheme}.log" | tail -n 400; then
                 echo "::error::[$proj] $scheme 编译失败"
                 failed=1
                 continue
