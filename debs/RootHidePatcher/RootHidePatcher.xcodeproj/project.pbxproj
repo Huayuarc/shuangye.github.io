@@ -431,7 +431,7 @@
 					"$(PROJECT_DIR)",
 					"$(PROJECT_DIR)/roothide",
 				);
-				MARKETING_VERSION = 2.1.4-1+debug;
+				MARKETING_VERSION = "2.1.4-1+debug";
 				PRODUCT_BUNDLE_IDENTIFIER = com.roothide.patcher;
 				PRODUCT_NAME = Patcher;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -475,7 +475,7 @@
 					"$(PROJECT_DIR)",
 					"$(PROJECT_DIR)/roothide",
 				);
-				MARKETING_VERSION = 2.1.4-1+debug;
+				MARKETING_VERSION = "2.1.4-1+debug";
 				PRODUCT_BUNDLE_IDENTIFIER = com.roothide.patcher;
 				PRODUCT_NAME = Patcher;
 				PROVISIONING_PROFILE_SPECIFIER = "";
