@@ -95,9 +95,9 @@ jobs:
         working-directory: debs
         run: |
           set -uo pipefail
-          mkdir -p "$GITHUB_WORKSPACE/ci-status"
           OUT="$GITHUB_WORKSPACE/out-debs"
           rm -rf "$OUT"; mkdir -p "$OUT"
+          echo "WORKSPACE=$GITHUB_WORKSPACE PWD=$(pwd) THEOS=${THEOS:-<unset>}"
 
           CHANGED="$(git -C "$GITHUB_WORKSPACE" diff --name-only HEAD~1 HEAD -- debs 2>/dev/null \
             | cut -d/ -f2 | sort -u | tr '\n' ' ' || true)"
@@ -116,11 +116,8 @@ jobs:
             for scheme in rootless roothide; do
               if [ "$scheme" = rootless ]; then export ARCHS="arm64"; else export ARCHS="arm64 arm64e"; fi
               echo "=== [$proj] $scheme (ARCHS=$ARCHS) ==="
-              LOG="/tmp/build-${proj}-${scheme}.log"
-              if ! make THEOS_PACKAGE_SCHEME="$scheme" FINALPACKAGE=1 package > "$LOG" 2>&1; then
+              if ! make THEOS_PACKAGE_SCHEME="$scheme" FINALPACKAGE=1 package; then
                 echo "::error::[$proj] $scheme 编译失败"
-                grep -niE 'error:' "$LOG" | head -15 || true
-                echo "--- 日志尾部 ---"; tail -30 "$LOG"
                 failed=1
                 continue
               fi
@@ -128,9 +125,9 @@ jobs:
               built=(packages/*.deb)
               shopt -u nullglob
               if [ ${#built[@]} -eq 0 ]; then
-                echo "::error::[$proj] $scheme 没有产出 deb"
-                tail -20 "$LOG"; failed=1; continue
+                echo "::error::[$proj] $scheme 没有产出 deb"; failed=1; continue
               fi
+              echo "产物: ${built[*]}"
               cp "${built[@]}" "$OUT/"
             done
             popd >/dev/null
@@ -139,24 +136,10 @@ jobs:
           shopt -s nullglob
           out=( "$OUT"/*.deb )
           echo "=== 本轮产物（${#out[@]} 个）==="
-          [ ${#out[@]} -gt 0 ] && ls -1 "${out[@]}"
+          ls -1 "$OUT" 2>/dev/null || true
           if [ ${#out[@]} -eq 0 ]; then
-            if [ "$failed" -eq 0 ]; then
-              echo "本轮没有工程需要编译，正常结束"
-              echo "have_debs=0" >> "$GITHUB_ENV"
-            else
-              echo "::error::没有任何产物"
-            fi
-            { echo "run=${{ github.run_id }} sha=${{ github.sha }}"; echo "CHANGED=$CHANGED"; ls -la; for f in /tmp/build-*.log; do echo "== $f"; tail -30 "$f"; done; } > "$GITHUB_WORKSPACE/ci-status/run-noDeb-${{ github.run_id }}.txt"
-            if [ "$failed" -eq 0 ]; then
-              echo "::error::本轮没有任何产物，详见 ci-status/run-noDeb-${{ github.run_id }}.txt"
-              exit 1
-            fi
-            exit "$failed"
-          fi
-          # 有产物就先让 Publish 跑（哪怕有别的工程失败），最后再把运行标红
-          if [ "$failed" -ne 0 ]; then
-            echo "::error::部分工程构建失败，已发布成功产出的 deb"
+            echo "::error::本轮没有任何产物"
+            exit 1
           fi
           exit "$failed"
 
@@ -185,7 +168,7 @@ jobs:
       # 单次提交回传：debs/ 是站点发布源（Pages 部署时现场生成 Packages 索引），
       # packages/ 是历史约定目录；每个包每个架构只留最新两个版本
       - name: Publish debs
-        if: always() && env.have_debs != '0'
+        if: always()
         run: |
           set -e
           git config user.name "github-actions[bot]"
