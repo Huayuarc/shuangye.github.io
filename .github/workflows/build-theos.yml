@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 20
 
     steps:
@@ -65,7 +65,7 @@ jobs:
           set -e
           sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
           export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
-          brew install ldid dpkg 2>/dev/null || true
+          ( brew install ldid dpkg 2>/dev/null || true ) & BP=$!; ( sleep 90; kill $BP 2>/dev/null ) & wait $BP 2>/dev/null || true
 
           if [ -d "$HOME/theos/makefiles" ]; then
             echo "Theos: 命中缓存"
