@@ -95,6 +95,7 @@ jobs:
         working-directory: debs
         run: |
           set -uo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/ci-status"
           OUT="$GITHUB_WORKSPACE/out-debs"
           rm -rf "$OUT"; mkdir -p "$OUT"
 
@@ -146,6 +147,11 @@ jobs:
             else
               echo "::error::没有任何产物"
             fi
+            { echo "run=${{ github.run_id }} sha=${{ github.sha }}"; echo "CHANGED=$CHANGED"; ls -la; for f in /tmp/build-*.log; do echo "== $f"; tail -30 "$f"; done; } > "$GITHUB_WORKSPACE/ci-status/run-noDeb-${{ github.run_id }}.txt"
+            if [ "$failed" -eq 0 ]; then
+              echo "::error::本轮没有任何产物，详见 ci-status/run-noDeb-${{ github.run_id }}.txt"
+              exit 1
+            fi
             exit "$failed"
           fi
           # 有产物就先让 Publish 跑（哪怕有别的工程失败），最后再把运行标红
@@ -170,7 +176,7 @@ jobs:
               echo "--- tail ---"; tail -30 "$f"
             done
           } > ci-status/last-error.txt
-          git add -f ci-status/last-error.txt
+          git add -f ci-status/last-error.txt ci-status/run-noDeb-*.txt 2>/dev/null || git add -f ci-status/last-error.txt
           git -c user.name='github-actions[bot]' -c user.email='github-actions[bot]@users.noreply.github.com' \
             commit -q -m "chore: CI 失败日志 [skip ci]" || exit 0
           git pull --rebase --depth 1 origin main >/dev/null 2>&1 || true
