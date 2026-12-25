@@ -11,7 +11,7 @@ import UIKit
 func repackDeb(scriptPath: String, debURL: URL, outputURL: URL, patch: String) -> (Int,String) {
     var output = ""
     let command = jbroot("/usr/bin/bash")
-    let env = ["PATH": "/usr/bin:$PATH:\(rootfs(Bundle.main.bundlePath))/cctools"]
+    let env = ["PATH": "/var/jb/usr/bin:/usr/bin:$PATH:\(rootfs(Bundle.main.bundlePath))/cctools"]
     let args = ["-p", rootfs(scriptPath), debURL.path, outputURL.path, patch]
 
 //    assert(setuid(0) == 0)
