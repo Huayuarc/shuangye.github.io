@@ -58,3 +58,5 @@ macOS 上 `make package THEOS_PACKAGE_SCHEME=roothide FINALPACKAGE=1`；
    `GCC_PREPROCESSOR_DEFINITIONS="ROOTHIDE_USE_STUB=1"`，走 `roothide/stub.h`
    （jbroot/rootfs 变恒等函数，无 libroothide 链接）；roothide 轮保持真 API 不变。
 7. 版本号：`control` 与 Xcode `MARKETING_VERSION` 改为 `2.1.4-1+debug`。
+
+<!-- 触发标记：rootless stub 修复重跑（2026-12-25） -->
