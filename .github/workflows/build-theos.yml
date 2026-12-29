@@ -22,7 +22,10 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Opt-in for this isolated recovery build; normal pushes and dispatches stay on ARM.
+    runs-on: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[islandbarfit-intel]') && 'macos-15-intel' || 'macos-15' }}
+    env:
+      ISLANDBARFIT_INTEL: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[islandbarfit-intel]') && '1' || '0' }}
     timeout-minutes: 20
 
     steps:
@@ -35,7 +38,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/theos
-          key: theos-roothide-v2
+          key: ${{ runner.arch == 'X64' && 'theos-roothide-v2-intel' || 'theos-roothide-v2' }}
 
       - name: Cache iOS SDK tarball
         uses: actions/cache@v4
@@ -108,7 +111,9 @@ jobs:
             proj="${proj%/}"
             [ -f "$proj/Makefile" ] || continue
             grep -qE '(TWEAK_NAME|TOOL_NAME|APPLICATION_NAME|XCODEPROJ_NAME)' "$proj/Makefile" || continue
-            if [ -n "$CHANGED" ] && ! echo "$CHANGED" | grep -qw "$proj"; then
+            if [ "$ISLANDBARFIT_INTEL" = 1 ]; then
+              [ "$proj" = IslandBarFit ] || continue
+            elif [ -n "$CHANGED" ] && ! echo "$CHANGED" | grep -qw "$proj"; then
               echo "跳过未变更工程 [$proj]"; continue
             fi
 
