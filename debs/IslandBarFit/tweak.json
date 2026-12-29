@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "IslandBarFit",
+  "id": "islandbarfit",
+  "display_name": "桌面状态栏校正",
+  "class_prefix": "HuayuarcIslandBarFit",
+  "symbol_prefix": "huayuarc_islandbarfit",
+  "package": "com.huayuarc.islandbarfit",
+  "bundle": "com.apple.springboard",
+  "sdk_version": "16.5",
+  "minimum_ios": "14.0",
+  "preferences": false,
+  "slider": false,
+  "github_actions": false
+}

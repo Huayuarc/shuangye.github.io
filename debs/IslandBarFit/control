@@ -1,0 +1,9 @@
+Package: com.huayuarc.islandbarfit
+Name: 桌面状态栏校正
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: iPhone 15 Pro 改 1290×2796 后回桌面时尝试重排 SpringBoard 状态栏（实验版）
+Maintainer: Huayuarc
+Author: Huayuarc
+Section: Tweaks
+Depends: firmware (>= 17.0), firmware (<< 18.0), ellekit | mobilesubstrate
